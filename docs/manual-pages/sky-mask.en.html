@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="This section offers three ways to improve the sky. Choose according to what you see in your photo:">
+<title>Sky mask, quality and reconstruction — StarTrail Studio</title>
+<link rel="icon" type="image/x-icon" href="../manual-assets/startrails.ico">
+<link rel="stylesheet" href="../manual-assets/guide.css?v=08231ffc3e4f">
+<script src="../manual-assets/guide.js?v=b0445aad82df" defer></script>
+</head>
+<body class="a guide" data-module="trails" data-chapter="chapter-12">
+<a class="skip" href="#manual">Skip to content</a>
+<div class="shell">
+<header class="site-header topbar">
+<a class="brand" href="../USER_GUIDE.en.html"><img src="../manual-assets/startrails-64.png" width="37" height="37" alt="" aria-hidden="true"><span>StarTrail <strong>Studio</strong></span></a>
+<nav class="primary-nav" aria-label="User guide"><a class="guide-home-link" href="../USER_GUIDE.en.html">User guide</a><button class="menu-button open-contents" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contents-dialog">☰ Contents</button></nav>
+<nav class="languages" aria-label="Language"><a href="../manual-pages/sky-mask.es.html" lang="es" data-other-language="../manual-pages/sky-mask.es.html">ES</a><a href="../manual-pages/sky-mask.en.html" lang="en" aria-current="page">EN</a></nav>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="manual" class="article-main">
+<header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../USER_GUIDE.en.html">User guide</a><span aria-hidden="true">/</span><a href="../TRAILS.en.html">Trails</a></nav><p class="eyebrow">USER GUIDE · Trails</p><h1 id="page-title">Sky mask, quality and reconstruction</h1></header>
+<div class="body-content"><article class="chapter" id="chapter-12" aria-labelledby="page-title"><h3 id="noise-uneven-background-or-gaps">Noise, uneven background or gaps?</h3>
+<p>This section offers three ways to improve the sky. Choose according to what you see in your photo:</p>
+<ul>
+<li><strong>Sky noise reduction</strong> combines neighboring photos with their stars aligned. It aims to reduce grain while keeping stellar signal.</li>
+<li><strong>Improve background and stellar signal</strong> calculates a statistical background and combines it with stellar signal. It can help when <strong>Lighten</strong> retains a noisy background.</li>
+<li><strong>Trail filling</strong> tries to bridge gaps between observations. Use it for interruptions in the arcs.</li>
+</ul>
+<p>Try each on its own before combining them.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Visible problem</th>
+<th>Tool and starting point</th>
+<th>What to compare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sky</strong> grain</td>
+<td>Noise reduction: 2 neighbors per side, 60%</td>
+<td>Background, faint stars and absence of doubling.</td>
+</tr>
+<tr>
+<td>Uneven background and noise retained by <strong>Lighten</strong></td>
+<td><strong>Improve background and stellar signal</strong></td>
+<td>Stellar separation and background texture.</td>
+</tr>
+<tr>
+<td>Small regular interruptions</td>
+<td>Conservative filling</td>
+<td>Joined trails without thickening or bridges between different stars.</td>
+</tr>
+<tr>
+<td>Intervals requiring motion estimation</td>
+<td>Advanced experimental</td>
+<td>Localized reconstruction matching observed paths.</td>
+</tr>
+<tr>
+<td>Landscape affected by a sky effect</td>
+<td><strong>Stacking</strong> mask</td>
+<td>Protected ground, including trees and buildings.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="reduce-noise-without-losing-detail">Reduce noise without losing detail</h3>
+<p>More neighbors supply more observations but require alignable movement and signal. With clouds or elongated stars, increasing radius may reduce consistency or add no improvement because uncertain alignments are skipped. Start with two and increase only after comparing. Low strength retains more of the original photo; high strength favors the aligned average.</p>
+<p>Compare at 100% with the same development in both versions. Raising exposure or clarity in only one also makes more noise visible and weakens the comparison. Inspect clear sky, then faint stars, then branches against the horizon.</p>
+<h3 id="fill-gaps-between-photos">Fill gaps between photos</h3>
+<p>Choose Conservative to try bridging small gaps before using the experimental mode. <strong>Maximum gap (s)</strong> limits the temporal interval considered for reconstruction; it is not a pixel distance or a promise to fill every pause of that duration. <strong>Cadence without EXIF (s)</strong> supplies frame timing when data is missing: use the real interval between captures rather than a value chosen to force more filling.</p>
+<p>If your intervalometer took a photo every 30 seconds, use 30 seconds as fallback cadence when temporal data is absent. For a long pause, retain that fact and consider leaving a gap. Reconstruction estimates what happened between observations; it does not prove the trajectory of a star or object during the pause.</p>
+<p>To see what filling added:</p>
+<ol>
+<li>Stack with your chosen method.</li>
+<li>Alternate <strong>Before gap filling</strong> and <strong>Show result</strong> over the same area.</li>
+<li>Enable <strong>Show reconstruction</strong> to locate additions.</li>
+<li>Check their direction and color. If bridges appear between different stars, lower <strong>Maximum gap</strong>, try Conservative, or disable filling and stack another version.</li>
+</ol>
+<h3 id="which-mask-does-each-tool-use">Which mask does each tool use?</h3>
+<p>The stacking mask separates sky and ground and protects the landscape from sky effects. <strong>Develop</strong> masks determine regional adjustments per photograph; pollution masks determine where background is estimated and subtracted. A proposal can supply a starting point, but accepting a stacking mask does not automatically update every per-photo selection.</p>
+<p>A <strong>mask</strong> defines the area affected by a tool. In the editor, use:</p>
+<ul>
+<li><strong>Polygon:</strong> mark a broad region with vertices.</li>
+<li><strong>Add brush:</strong> include sky left out of the selection.</li>
+<li><strong>Erase brush:</strong> remove rocks, branches or buildings from the selection.</li>
+<li><strong>Radius:</strong> change brush size.</li>
+<li><strong>Feathering:</strong> blend the selected edge with its surroundings to soften the join.</li>
+<li><strong>Undo:</strong> remove the last stroke or vertex.</li>
+<li><strong>Invert:</strong> swap selected and protected areas.</li>
+<li><strong>Clear:</strong> erase the selection to start again.</li>
+</ul>
+<p>Click <strong>Apply</strong> to keep changes or discard the edit to recover the previous mask.</p>
+<h3 id="sky-tools-and-mask-editing">Sky tools and mask editing</h3>
+<p><strong>Trails</strong> groups these tools into four collapsible sections: <strong>Stacking</strong>, <strong>Sky noise reduction</strong>, <strong>Light pollution</strong> and <strong>Trail gap filling</strong>. Hover over controls to read contextual help. Expanded and collapsed states are preserved when switching languages.</p>
+<p><strong>Sky noise reduction</strong> in <strong>Trails</strong> is intended for fixed-camera sequences without a tracking mount. To try it, review the mask and enable <strong>Align stars to reduce noise</strong>. Neighboring photographs are aligned to calculate an average, but each photo retains its own stellar position before trails are formed.</p>
+<p><strong>Neighboring frames per side</strong> lets you choose 1 to 4, or up to 3–9 frames including the central one; the default is 2. <strong>Strength (%)</strong>, initially 60, determines the balance between that average and the original photograph. More neighbors mean more processing, and do not always improve the image: uncertain alignments are skipped, particularly with clouds, few stars or exposures that already show elongated stars.</p>
+<p>The feature starts disabled and its configuration is saved with the project. It applies to <strong>Trails</strong>, not <strong>Timelapse</strong>.</p>
+<p>To prepare the stacking mask:</p>
+<ol>
+<li>Choose <strong>Stacking → Edit mask…</strong>. Editing opens in the main viewer over the first reference photo; sky is marked blue.</li>
+<li>Look at the proposal. The saved stacking mask is used first. If none exists, the photo's <strong>Develop</strong> mask is copied with its edits and feathering. If neither exists, sky is detected.</li>
+<li>Refine the horizon with the brushes. Around branches and leaves, erase vegetation and add only the openings of sky.</li>
+<li>Adjust <strong>Feathering</strong> and inspect the edge at 100%. A high value can spill onto the ground.</li>
+<li>Click <strong>Apply</strong> to save the common stacking mask, or discard to return to the previous one. Per-photo masks stay unchanged.</li>
+</ol>
+<p>If the problem is in the accumulated background, try <strong>Improve background and stellar signal</strong>. It estimates a statistical background and retains stellar signal inside the mask, while you choose landscape processing separately in <strong>Stacking → Ground</strong>.</p>
+<p>To join discontinuities, use <strong>Sky gap filling</strong> and choose conservative or advanced experimental; you can also leave it off. Conservative filling tries to close small gaps. Advanced reconstruction estimates motion from stars observed in different photographs, so it needs enough observations and can fail in difficult scenes. Set <strong>Maximum gap (s)</strong> and <strong>Cadence without EXIF (s)</strong> to match your capture: increasing those values does not guarantee more reliable detail.</p>
+<p>After stacking, inspect gap filling with the row of three icons. From left to right, these are <strong>Before gap filling</strong> (return arrow), <strong>Show result</strong> (picture) and <strong>Show reconstructed regions</strong> (marked region). Hover to read their names, or reach them with <kbd>Tab</kbd> and activate them with <kbd>Enter</kbd> or <kbd>Space</kbd>.</p>
+<p>These buttons change only what you see; they do not recompute the stack or alter the export. When comparing another tool, remember that it may use a different mask: the stacking mask is not a common automatic selection for every operation.</p>
+<figure class="app-shot"><a class="zoom-image" href="../manual-assets/sky-tools.en.jpg" target="_blank" rel="noopener" aria-label="Enlarge screenshot: Sky tools: noise reduction and gap-filling methods."><img src="../manual-assets/sky-tools.en.jpg" alt="Sky tools: noise reduction and gap-filling methods." loading="lazy" decoding="async" width="1800" height="1175"><span class="zoom-label">Enlarge screenshot ↗</span></a><figcaption>Sky tools: noise reduction and gap-filling methods.</figcaption></figure><figure class="app-shot"><a class="zoom-image" href="../manual-assets/sky-mask.en.jpg" target="_blank" rel="noopener" aria-label="Enlarge screenshot: Sky mask editor in the main viewer: color marks the affected region. Review the horizon and refine the mask before applying it."><img src="../manual-assets/sky-mask.en.jpg" alt="Sky mask editor in the main viewer: color marks the affected region. Review the horizon and refine the mask before applying it." loading="lazy" decoding="async" width="1800" height="1175"><span class="zoom-label">Enlarge screenshot ↗</span></a><figcaption>Sky mask editor in the main viewer: color marks the affected region. Review the horizon and refine the mask before applying it.</figcaption></figure><figure class="detail-shot"><img src="../manual-assets/gap-controls.en.png" alt="The three Trail gap filling icons: before, result and reconstructed regions. Hover over a button to see its name." loading="lazy" width="130" height="50"><figcaption>The three Trail gap filling icons: before, result and reconstructed regions. Hover over a button to see its name.</figcaption></figure></article><section class="related-topics" aria-labelledby="related-title"><h2 id="related-title">Continue exploring</h2><div class="topic-cards"><a class="topic-card" data-topic data-group="trails" href="../manual-pages/stacking.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><strong>Stacking and alignment<span aria-hidden="true">→</span></strong><span>Stacking combines several photos into one. You choose what to keep from each: the brightest pixels, an average, the darkest pixels, or a region from one particular photo.</span><small>Read topic →</small></a><a class="topic-card" data-topic data-group="reference" href="../manual-pages/export.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4M4 13v8h16v-8"/></svg><strong>Exporting images and videos<span aria-hidden="true">→</span></strong><span>With a Final image selected, Export saves that version and its development even if you have changed settings for the next stack. To obtain those changes, click Stack a…</span><small>Read topic →</small></a></div></section><nav class="article-pagination" aria-label="Continue reading"><a href="../manual-pages/star-removal.en.html"><small>← Previous</small><strong>Remove stars and keep other trails</strong></a><a href="../manual-pages/light-pollution.en.html"><small>Next →</small><strong>Light pollution</strong></a></nav>
+<footer class="site-footer"><strong>StarTrail Studio</strong><span>Local processing. Your originals are preserved.</span><nav aria-label="Footer navigation"><a href="../USER_GUIDE.en.html">Home</a><a href="../START.en.html">Getting started</a><a href="../TRAILS.en.html" aria-current="location">Trails</a><a href="../TIMELAPSE.en.html">Timelapse</a><a href="../REFERENCE.en.html">Reference</a></nav></footer></div>
+</main>
+</div>
+<dialog class="contents-dialog" id="contents-dialog" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Contents</h2><button type="button" class="close-contents">Close ×</button></div><div class="sidebar-meta"><span>v0.1.0 · Available offline</span><button class="print-button" type="button">Print / PDF</button></div><div class="search-wrap"><label for="guide-search">Find a topic</label><input type="search" id="guide-search" placeholder="Masks, export…" aria-controls="contents" autocomplete="off"><p id="search-empty" class="empty" hidden role="status">No matching topics.</p></div><nav class="module-tabs" aria-label="Sections"><a href="../USER_GUIDE.en.html">Home</a><a href="../START.en.html">Getting started</a><a href="../TRAILS.en.html" aria-current="location">Trails</a><a href="../TIMELAPSE.en.html">Timelapse</a><a href="../REFERENCE.en.html">Reference</a></nav><nav class="contents" id="contents" aria-label="Documentation"><a class="nav-group" href="../START.en.html">Getting started</a><a data-chapter="chapter-01" href="../manual-pages/installation.en.html">Installation, updates and removal</a><a data-chapter="chapter-02" href="../manual-pages/first-stack.en.html">Your first stack</a><a data-chapter="chapter-03" href="../manual-pages/workspace.en.html">Workspace, language and theme</a><a data-chapter="chapter-04" href="../manual-pages/import.en.html">Importing and selecting photographs</a><a data-chapter="chapter-05" href="../manual-pages/viewer.en.html">Viewer and photographic information</a><a data-chapter="chapter-06" href="../manual-pages/develop.en.html">Basic development and RGB histogram</a><a data-chapter="chapter-07" href="../manual-pages/projects.en.html">Projects and recovery</a><a class="nav-group" href="../TRAILS.en.html">Trails</a><a data-chapter="chapter-08" href="../manual-pages/stacking.en.html">Stacking and alignment</a><a data-chapter="chapter-09" href="../manual-pages/comet.en.html">Comet mode and cumulative saving</a><a data-chapter="chapter-10" href="../manual-pages/trail-cleanup.en.html">Detecting and cleaning aircraft, satellites and other trails</a><a data-chapter="chapter-11" href="../manual-pages/star-removal.en.html">Remove stars and keep other trails</a><a data-chapter="chapter-12" href="../manual-pages/sky-mask.en.html" aria-current="page">Sky mask, quality and reconstruction</a><a data-chapter="chapter-13" href="../manual-pages/light-pollution.en.html">Light pollution</a><a class="nav-group" href="../TIMELAPSE.en.html">Timelapse</a><a data-chapter="chapter-14" href="../manual-pages/timelapse-sequence.en.html">Timelapse: selection, framing and animation</a><a data-chapter="chapter-15" href="../manual-pages/timelapse-exposure.en.html">Exposure, deflicker and playback</a><a class="nav-group" href="../REFERENCE.en.html">Reference</a><a data-chapter="chapter-16" href="../manual-pages/export.en.html">Exporting images and videos</a><a data-chapter="chapter-17" href="../manual-pages/windows-progress.en.html">Progress on the Windows taskbar</a><a data-chapter="chapter-18" href="../manual-pages/shortcuts.en.html">Keyboard shortcuts</a><a data-chapter="chapter-19" href="../manual-pages/troubleshooting.en.html">Troubleshooting and limits</a><a data-chapter="chapter-20" href="../manual-pages/workflows.en.html">Suggested workflows and glossary</a></nav></dialog>
+<dialog class="image-dialog" aria-label="Enlarged screenshot"><div class="dialog-head"><p></p><button class="close-image" type="button" autofocus>Close ×</button></div><div class="image-scroll" tabindex="0" role="region" aria-label="Enlarged screenshot"><img alt=""></div><div class="zoom-controls"><button type="button" data-zoom="fit">Fit</button><button type="button" data-zoom="actual">100%</button></div></dialog>
+</body></html>

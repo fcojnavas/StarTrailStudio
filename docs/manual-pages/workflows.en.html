@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Here are three complete workflows, from your photos to export. Choose the one closest to what you want to do. The example values get you started; you can then adjust t…">
+<title>Suggested workflows and glossary — StarTrail Studio</title>
+<link rel="icon" type="image/x-icon" href="../manual-assets/startrails.ico">
+<link rel="stylesheet" href="../manual-assets/guide.css?v=08231ffc3e4f">
+<script src="../manual-assets/guide.js?v=b0445aad82df" defer></script>
+</head>
+<body class="a guide" data-module="reference" data-chapter="chapter-20">
+<a class="skip" href="#manual">Skip to content</a>
+<div class="shell">
+<header class="site-header topbar">
+<a class="brand" href="../USER_GUIDE.en.html"><img src="../manual-assets/startrails-64.png" width="37" height="37" alt="" aria-hidden="true"><span>StarTrail <strong>Studio</strong></span></a>
+<nav class="primary-nav" aria-label="User guide"><a class="guide-home-link" href="../USER_GUIDE.en.html">User guide</a><button class="menu-button open-contents" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contents-dialog">☰ Contents</button></nav>
+<nav class="languages" aria-label="Language"><a href="../manual-pages/workflows.es.html" lang="es" data-other-language="../manual-pages/workflows.es.html">ES</a><a href="../manual-pages/workflows.en.html" lang="en" aria-current="page">EN</a></nav>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="manual" class="article-main">
+<header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../USER_GUIDE.en.html">User guide</a><span aria-hidden="true">/</span><a href="../REFERENCE.en.html">Reference</a></nav><p class="eyebrow">USER GUIDE · Reference</p><h1 id="page-title">Suggested workflows and glossary</h1></header>
+<div class="body-content"><article class="chapter" id="chapter-20" aria-labelledby="page-title"><p>Here are three complete workflows, from your photos to export. Choose the one closest to what you want to do. The example values get you started; you can then adjust them for your own photos.</p>
+<nav class="recipe-index" aria-label="Choose a recipe"><ul>
+<li><a href="#recipe-trails">Clean star trails</a>: a still image of continuous star trails, removing aircraft or satellites you do not want to keep.</li>
+<li><a href="#recipe-sky-noise">Less sky noise with a protected foreground</a>: reduce sky grain without smearing the landscape or removing the trails.</li>
+<li><a href="#recipe-timelapse">A clean timelapse</a>: a film with natural stellar motion and smooth changes in exposure.</li>
+</ul></nav>
+<section class="recipe" id="recipe-trails"><p class="recipe-label">RECIPE 01</p><h3 id="clean-star-trails">Clean star trails</h3>
+<h4 id="when-this-helps">When this helps</h4>
+<p>You have a tripod-mounted sequence and want to combine the stars' paths into one image. Some photographs contain aircraft or satellites. The aim is to retain stars and any meteors you want while correcting only unwanted trails.</p>
+<h4 id="before-you-start">Before you start</h4>
+<p>Temporal cleaning needs at least three consecutive photographs of the same framing and dimensions; short trails may need more. Import the whole sequence and save the project. RAW or 16-bit TIFF retains more input information; JPEG is also supported.</p>
+<p>Start in <strong>Trails → Lighten</strong>, with comet, gap filling, improved stacking and sky noise reduction off. Enable camera alignment only for small camera shifts: it does not track the stars.</p>
+<h4 id="step-by-step">Step by step</h4>
+<ol>
+<li><strong>Make a reference stack.</strong> Review the included photos and exclude shaken frames or lights you do not want to combine. Leave correction off and click <strong>Stack</strong> to see your starting result.</li>
+<li><strong>Detect trails.</strong> Under <strong>Trail cleaning</strong>, click <strong>Detect trails</strong> and wait for temporal validation to finish. Analysis does not require correction to be enabled yet.</li>
+<li><strong>Choose what to retain.</strong> Browse frames with <strong>Show masks by type</strong>. Uncheck candidates you want to preserve. Leave <strong>Stars</strong> unchecked; if you used <strong>All</strong>, uncheck <strong>Stars</strong> again.</li>
+<li><strong>Inspect the cleanup.</strong> Enable <strong>Show photo with trails removed</strong> and hide the masks. Check the corrected area and any stars crossing it. If a correction damages detail, uncheck that candidate.</li>
+<li><strong>Choose how to handle endpoints.</strong> Enable <strong>Apply correction to stacking and export</strong>. With <strong>Use first and last photos as references only</strong>, those two photos help clean interior frames but do not contribute to the result. Turning it off includes them; aircraft or satellite trails at the endpoints may remain because neighbors on both sides are unavailable.</li>
+<li><strong>Stack and develop the result.</strong> Click <strong>Stack</strong> again. Select <strong>Final image</strong> to adjust exposure, white balance and contrast. Restack after changing input-photo development.</li>
+<li><strong>Save the image and project.</strong> Export 16-bit TIFF per channel for further editing, or JPG for sharing. Save the project too, to retain selections and settings.</li>
+</ol>
+<h4 id="before-calling-it-finished">Before calling it finished</h4>
+<p>At 100%, inspect former aircraft trails, crossings with stars and the horizon. Stars should remain present and unchecked candidates should be retained. Check that omitting endpoints has not shortened the stellar paths more than intended.</p>
+<p>If an unwanted trail remains, check that its candidate and the correction toggle are enabled, then stack again. If stars have disappeared instead, check that stellar removal is not selected. Once the base is clean, you can add comet or gap filling and evaluate each effect separately.</p>
+<p>Read more about <a href="../manual-pages/trail-cleanup.en.html">detection and cleaning</a>, <a href="../manual-pages/develop.en.html">development</a> and <a href="../manual-pages/export.en.html">export</a>.</p>
+<figure class="app-shot"><a class="zoom-image" href="../manual-assets/detection.en.jpg" target="_blank" rel="noopener"><img src="../manual-assets/detection.en.jpg" alt="Review trail masks before correcting and stacking." loading="lazy" decoding="async" width="1800" height="1175"></a><figcaption>Review trail masks before correcting and stacking.</figcaption></figure></section><section class="recipe" id="recipe-sky-noise"><p class="recipe-label">RECIPE 02</p><h3 id="less-sky-noise-with-a-protected-foreground">Less sky noise with a protected foreground</h3>
+<h4 id="when-this-helps-1">When this helps</h4>
+<p>The landscape stays fixed while stars move between frames. You want star trails over a less grainy sky while retaining sharp rocks, trees and buildings. This recipe is intended for a fixed camera without a tracking mount.</p>
+<h4 id="before-you-start-1">Before you start</h4>
+<p>Prepare consecutive photos with enough stellar signal. Starting with two neighbors per side is most useful with at least five photographs; endpoint frames use the available neighbors. Already elongated stars, clouds or too few stars can make alignment difficult.</p>
+<p>Start with <strong>Neighboring frames per side: 2</strong> and <strong>Strength: 60%</strong>. Keep improved stacking, comet and gap filling off for the first comparison. You can retain cleanup already reviewed in the previous recipe.</p>
+<h4 id="step-by-step-1">Step by step</h4>
+<ol>
+<li><strong>Save a reference without noise reduction.</strong> Stack with <strong>Align stars to reduce noise</strong> off and export a TIFF. This lets you compare the same framing without relying on visual memory.</li>
+<li><strong>Define the sky.</strong> Open <strong>Stacking → Edit mask…</strong>. Protect the foreground and inspect the horizon at 100%. Around branches and leaves, erase vegetation from the selection and add only the sky openings.</li>
+<li><strong>Enable reduction.</strong> Under <strong>Sky noise reduction</strong>, enable <strong>Align stars to reduce noise</strong>, with two neighbors per side and 60% strength. This sky alignment is separate from camera-shift compensation.</li>
+<li><strong>Stack again.</strong> The app combines neighboring frames by aligning their stellar signal before trails are accumulated. Processing takes longer; uncertain alignments are skipped.</li>
+<li><strong>Compare at 100%.</strong> Export the new result and compare it with the reference TIFF. Inspect background grain, faint stars and the landscape boundary; avoid judging only a fit-to-window preview.</li>
+<li><strong>Change one setting at a time.</strong> If stars appear doubled or develop halos, lower strength or the number of neighbors and restack. For a stable sequence, try three or four neighbors per side and check whether they improve the result.</li>
+<li><strong>Finish development and export.</strong> Once the comparison is satisfactory, adjust <strong>Final image</strong> and export 16-bit TIFF per channel. Test <strong>Improve background and stellar signal</strong> in a separate comparison if you also want to evaluate its statistical background processing.</li>
+</ol>
+<h4 id="before-calling-it-finished-1">Before calling it finished</h4>
+<p>Look for reduced grain without doubled stars, lost faint signal or altered foreground texture. Pay particular attention to trees and branches against the sky.</p>
+<p>If the landscape changes, refine the mask and stack again before adjusting strength. If stars still deform, disable this reduction for the sequence and keep the reference version. The aim is to reduce noise while retaining each frame's stellar position as trails are built, rather than turning accumulated arcs into point stars.</p>
+<p>See <a href="../manual-pages/sky-mask.en.html">sky masks and noise reduction</a> and <a href="../manual-pages/stacking.en.html">stacking options</a>.</p>
+<figure class="app-shot"><a class="zoom-image" href="../manual-assets/sky-tools.en.jpg" target="_blank" rel="noopener"><img src="../manual-assets/sky-tools.en.jpg" alt="Locate the noise reduction and gap-filling controls; also review the sky mask." loading="lazy" decoding="async" width="1800" height="1175"></a><figcaption>Locate the noise reduction and gap-filling controls; also review the sky mask.</figcaption></figure></section><section class="recipe" id="recipe-timelapse"><p class="recipe-label">RECIPE 03</p><h3 id="a-clean-timelapse">A clean timelapse</h3>
+<h4 id="when-this-helps-2">When this helps</h4>
+<p>You want a film of stars moving over a fixed landscape, without accumulating trails from one photo to the next. Start in <strong>Normal</strong> mode. <strong>Accumulative</strong> and <strong>Moving trails</strong> produce different types of animation.</p>
+<h4 id="before-you-start-2">Before you start</h4>
+<p>Review sequence order and exclude photos you do not want to play. To remove aircraft or satellites, prepare cleanup in <strong>Trails</strong> using the first recipe: included photos and cleanup decisions are shared between modules.</p>
+<p>Calculate duration from <strong>output frames</strong>, not simply imported photographs: 300 frames at 25 FPS last 12 seconds. Range, frame step and cleanup reference endpoints can reduce that count. Check the <strong>Timelapse</strong> summary.</p>
+<p>Start with <strong>Normal</strong>, <strong>25 FPS</strong>, <strong>1080p</strong>, a frame step of <strong>1</strong> and reverse order off. Leave deflicker off until you have checked whether it is needed.</p>
+<h4 id="step-by-step-2">Step by step</h4>
+<ol>
+<li><strong>Try a short section.</strong> In <strong>Timelapse</strong>, select part of the sequence with <strong>First frame</strong> and <strong>Last</strong>. Keep <strong>Frame step: 1</strong> to inspect every output frame in that section.</li>
+<li><strong>Prepare the framing.</strong> Select 1080p and 25 FPS. Use <strong>Fixed crop…</strong> if needed, checking that important parts of the scene stay inside the rectangle.</li>
+<li><strong>Generate and navigate the preview.</strong> Click <strong>Generate preview</strong>. Play it or move the position control to the beginning, middle and end. A paused preview shows only its current frame: check that stars change position as you advance.</li>
+<li><strong>Correct flicker if it occurs.</strong> If brightness jumps between frames, enable <strong>Reduce flicker</strong> and choose a broad, stable <strong>Reference region…</strong>, avoiding headlights, floodlights and clouds moving in or out. A temporal radius of 10 frames is a starting point. Regenerate the preview and check that natural light transitions remain.</li>
+<li><strong>Choose whether to include photo development.</strong> Enable <strong>Apply photo development</strong> to include individual adjustments prepared in <strong>Trails</strong>. It does not use <strong>Final image</strong> development or interpolate adjustments between photos; check for jumps if their values differ.</li>
+<li><strong>Restore the full range.</strong> To use the whole included sequence, return to <strong>First frame: 1</strong>, <strong>Last: 0</strong> and <strong>Frame step: 1</strong>. Check duration and regenerate the preview after your changes.</li>
+<li><strong>Export and inspect the file.</strong> Export MP4 at 1080p or 4K for playback. For further editing or color treatment in another editor, export a 16-bit TIFF sequence per channel. Play the exported result to verify motion, framing and duration.</li>
+</ol>
+<h4 id="before-calling-it-finished-2">Before calling it finished</h4>
+<p>In <strong>Normal</strong> mode, the landscape may remain still while stars move. Review several points in the sequence, light transitions and the displayed duration. If endpoint photos are reserved for cleanup references, they should not generate output frames.</p>
+<p>If the video looks like a still image, browse different preview positions and check that there is more than one output frame and different photographs within the range. If motion is correct but the video is too short, include more photos, reduce frame step or choose a lower FPS. In this mode, changing FPS changes duration without creating intermediate frames.</p>
+<p>See <a href="../manual-pages/timelapse-sequence.en.html">sequence and framing</a>, <a href="../manual-pages/timelapse-exposure.en.html">exposure and flicker</a> and <a href="../manual-pages/export.en.html">export</a>.</p>
+<figure class="app-shot"><a class="zoom-image" href="../manual-assets/timelapse.en.jpg" target="_blank" rel="noopener"><img src="../manual-assets/timelapse.en.jpg" alt="Check range, format and preview playback before exporting." loading="lazy" decoding="async" width="1800" height="1175"></a><figcaption>Check range, format and preview playback before exporting.</figcaption></figure></section><h3 id="concepts-used-in-the-recipes">Concepts used in the recipes</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning in StarTrail Studio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frame / photograph</td>
+<td>An input photograph; a video frame is an output image.</td>
+</tr>
+<tr>
+<td>Included</td>
+<td>A checkbox determines whether a photograph participates in processing.</td>
+</tr>
+<tr>
+<td>Selected</td>
+<td>A highlighted row for viewing or syncing; does not change inclusion.</td>
+</tr>
+<tr>
+<td>Candidate</td>
+<td>A detected trail to review; its automatic classification is approximate.</td>
+</tr>
+<tr>
+<td>Mask</td>
+<td>A region receiving an effect; trail, sky and pollution masks have different purposes.</td>
+</tr>
+<tr>
+<td>EV</td>
+<td><strong>Exposure</strong> stop: +1 doubles and −1 halves the signal.</td>
+</tr>
+<tr>
+<td>FPS</td>
+<td><strong>Frames</strong> per second; higher FPS shorten video for the same number of images.</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>References and decisions saved in .stproj; original photographs are still needed.</td>
+</tr>
+<tr>
+<td>Preview</td>
+<td>A review view, possibly reduced; regenerate it after changes.</td>
+</tr>
+<tr>
+<td>Export</td>
+<td>A final image, video or sequence saved to disk.</td>
+</tr>
+</tbody>
+</table></div>
+</article><section class="related-topics" aria-labelledby="related-title"><h2 id="related-title">Continue exploring</h2><div class="topic-cards"><a class="topic-card" data-topic data-group="start" href="../manual-pages/projects.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h13l4 4v14H3V3h1ZM7 3v6h10V3M7 21v-8h10v8"/></svg><strong>Projects and recovery<span aria-hidden="true">→</span></strong><span>The project is your StarTrail Studio working file. It stores your decisions—included photos, cleanup, masks and settings—and completed stacking versions. An exported i…</span><small>Read topic →</small></a><a class="topic-card" data-topic data-group="reference" href="../manual-pages/export.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4M4 13v8h16v-8"/></svg><strong>Exporting images and videos<span aria-hidden="true">→</span></strong><span>With a Final image selected, Export saves that version and its development even if you have changed settings for the next stack. To obtain those changes, click Stack a…</span><small>Read topic →</small></a><a class="topic-card" data-topic data-group="reference" href="../manual-pages/troubleshooting.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/></svg><strong>Troubleshooting and limits<span aria-hidden="true">→</span></strong><span>To find the cause, try a few photos that show the problem and change one setting at a time. Keep the project and an earlier version for comparison.</span><small>Read topic →</small></a></div></section><nav class="article-pagination" aria-label="Continue reading"><a href="../manual-pages/troubleshooting.en.html"><small>← Previous</small><strong>Troubleshooting and limits</strong></a><a href="../USER_GUIDE.en.html"><small>Back to →</small><strong>Home</strong></a></nav>
+<footer class="site-footer"><strong>StarTrail Studio</strong><span>Local processing. Your originals are preserved.</span><nav aria-label="Footer navigation"><a href="../USER_GUIDE.en.html">Home</a><a href="../START.en.html">Getting started</a><a href="../TRAILS.en.html">Trails</a><a href="../TIMELAPSE.en.html">Timelapse</a><a href="../REFERENCE.en.html" aria-current="location">Reference</a></nav></footer></div>
+</main>
+</div>
+<dialog class="contents-dialog" id="contents-dialog" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Contents</h2><button type="button" class="close-contents">Close ×</button></div><div class="sidebar-meta"><span>v0.1.0 · Available offline</span><button class="print-button" type="button">Print / PDF</button></div><div class="search-wrap"><label for="guide-search">Find a topic</label><input type="search" id="guide-search" placeholder="Masks, export…" aria-controls="contents" autocomplete="off"><p id="search-empty" class="empty" hidden role="status">No matching topics.</p></div><nav class="module-tabs" aria-label="Sections"><a href="../USER_GUIDE.en.html">Home</a><a href="../START.en.html">Getting started</a><a href="../TRAILS.en.html">Trails</a><a href="../TIMELAPSE.en.html">Timelapse</a><a href="../REFERENCE.en.html" aria-current="location">Reference</a></nav><nav class="contents" id="contents" aria-label="Documentation"><a class="nav-group" href="../START.en.html">Getting started</a><a data-chapter="chapter-01" href="../manual-pages/installation.en.html">Installation, updates and removal</a><a data-chapter="chapter-02" href="../manual-pages/first-stack.en.html">Your first stack</a><a data-chapter="chapter-03" href="../manual-pages/workspace.en.html">Workspace, language and theme</a><a data-chapter="chapter-04" href="../manual-pages/import.en.html">Importing and selecting photographs</a><a data-chapter="chapter-05" href="../manual-pages/viewer.en.html">Viewer and photographic information</a><a data-chapter="chapter-06" href="../manual-pages/develop.en.html">Basic development and RGB histogram</a><a data-chapter="chapter-07" href="../manual-pages/projects.en.html">Projects and recovery</a><a class="nav-group" href="../TRAILS.en.html">Trails</a><a data-chapter="chapter-08" href="../manual-pages/stacking.en.html">Stacking and alignment</a><a data-chapter="chapter-09" href="../manual-pages/comet.en.html">Comet mode and cumulative saving</a><a data-chapter="chapter-10" href="../manual-pages/trail-cleanup.en.html">Detecting and cleaning aircraft, satellites and other trails</a><a data-chapter="chapter-11" href="../manual-pages/star-removal.en.html">Remove stars and keep other trails</a><a data-chapter="chapter-12" href="../manual-pages/sky-mask.en.html">Sky mask, quality and reconstruction</a><a data-chapter="chapter-13" href="../manual-pages/light-pollution.en.html">Light pollution</a><a class="nav-group" href="../TIMELAPSE.en.html">Timelapse</a><a data-chapter="chapter-14" href="../manual-pages/timelapse-sequence.en.html">Timelapse: selection, framing and animation</a><a data-chapter="chapter-15" href="../manual-pages/timelapse-exposure.en.html">Exposure, deflicker and playback</a><a class="nav-group" href="../REFERENCE.en.html">Reference</a><a data-chapter="chapter-16" href="../manual-pages/export.en.html">Exporting images and videos</a><a data-chapter="chapter-17" href="../manual-pages/windows-progress.en.html">Progress on the Windows taskbar</a><a data-chapter="chapter-18" href="../manual-pages/shortcuts.en.html">Keyboard shortcuts</a><a data-chapter="chapter-19" href="../manual-pages/troubleshooting.en.html">Troubleshooting and limits</a><a data-chapter="chapter-20" href="../manual-pages/workflows.en.html" aria-current="page">Suggested workflows and glossary</a></nav></dialog>
+<dialog class="image-dialog" aria-label="Enlarged screenshot"><div class="dialog-head"><p></p><button class="close-image" type="button" autofocus>Close ×</button></div><div class="image-scroll" tabindex="0" role="region" aria-label="Enlarged screenshot"><img alt=""></div><div class="zoom-controls"><button type="button" data-zoom="fit">Fit</button><button type="button" data-zoom="actual">100%</button></div></dialog>
+</body></html>

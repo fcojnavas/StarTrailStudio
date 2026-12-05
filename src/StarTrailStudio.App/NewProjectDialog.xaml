@@ -1,0 +1,24 @@
+<Window x:Class="StarTrailStudio.App.NewProjectDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource {x:Type Window}}"
+        Title="{DynamicResource NewProjectConfirmTitle}"
+        Width="460" SizeToContent="Height"
+        WindowStyle="None" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Background="{DynamicResource PanelBackgroundBrush}">
+        <StackPanel>
+            <Grid Background="{DynamicResource SectionHeaderBrush}" MouseLeftButtonDown="DragHeader" Margin="0,0,0,4">
+                <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <TextBlock Text="{DynamicResource NewProjectConfirmTitle}" FontWeight="SemiBold" Margin="20,14" VerticalAlignment="Center" />
+                <Button Grid.Column="1" Content="×" Click="Cancel" Padding="10,3" Margin="0,8,10,8"
+                        ToolTip="{DynamicResource Cancel}" AutomationProperties.Name="{DynamicResource Cancel}" />
+            </Grid>
+            <TextBlock x:Name="WarningText" Text="{DynamicResource NewProjectConfirmMessage}" TextWrapping="Wrap" TextTrimming="None" Margin="20,16,20,24" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,0,20,20">
+                <Button x:Name="CancelButton" Content="{DynamicResource Cancel}" IsCancel="True" IsDefault="True" Click="Cancel" MinWidth="100" Margin="0,0,8,0" />
+                <Button x:Name="ConfirmButton" Content="{DynamicResource NewProjectConfirmAction}" Click="Confirm" MinWidth="120" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

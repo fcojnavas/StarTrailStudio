@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sequence is a set of photographs processed together. For regular trails, use consecutive photos of the same size and keep the framing consistent.">
+<title>Importing and selecting photographs — StarTrail Studio</title>
+<link rel="icon" type="image/x-icon" href="../manual-assets/startrails.ico">
+<link rel="stylesheet" href="../manual-assets/guide.css?v=08231ffc3e4f">
+<script src="../manual-assets/guide.js?v=b0445aad82df" defer></script>
+</head>
+<body class="a guide" data-module="start" data-chapter="chapter-04">
+<a class="skip" href="#manual">Skip to content</a>
+<div class="shell">
+<header class="site-header topbar">
+<a class="brand" href="../USER_GUIDE.en.html"><img src="../manual-assets/startrails-64.png" width="37" height="37" alt="" aria-hidden="true"><span>StarTrail <strong>Studio</strong></span></a>
+<nav class="primary-nav" aria-label="User guide"><a class="guide-home-link" href="../USER_GUIDE.en.html">User guide</a><button class="menu-button open-contents" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contents-dialog">☰ Contents</button></nav>
+<nav class="languages" aria-label="Language"><a href="../manual-pages/import.es.html" lang="es" data-other-language="../manual-pages/import.es.html">ES</a><a href="../manual-pages/import.en.html" lang="en" aria-current="page">EN</a></nav>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="manual" class="article-main">
+<header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../USER_GUIDE.en.html">User guide</a><span aria-hidden="true">/</span><a href="../START.en.html">Getting started</a></nav><p class="eyebrow">USER GUIDE · Getting started</p><h1 id="page-title">Importing and selecting photographs</h1></header>
+<div class="body-content"><article class="chapter" id="chapter-04" aria-labelledby="page-title"><p>A sequence is a set of photographs processed together. For regular trails, use consecutive photos of the same size and keep the framing consistent.</p>
+<p>Before stacking:</p>
+<ol>
+<li>Add the full sequence with <strong>Add images</strong>, <strong>Add folder</strong>, or by dragging it into <strong>Frames</strong>.</li>
+<li>Look at a few photos near the beginning and end. If you imported several batches, check the joins too.</li>
+<li>Uncheck shaken photos or lighting you do not want to accumulate. Compare before removing them: excluding a photo can also leave a gap in a stellar trail.</li>
+</ol>
+<p>You can keep a landscape photo without adding it to the trails. Later, choose it as a reference with <strong>No stacking</strong>.</p>
+<h3 id="select-include-and-work-with-multiple-rows">Select, include and work with multiple rows</h3>
+<p>The list holds two independent choices: which photo is active and which photos participate in processing. Keeping them separate is especially useful when reviewing a long sequence:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Action in Frames</th>
+<th>What you choose</th>
+<th>Example use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Click a row</td>
+<td>The active photo or version to inspect</td>
+<td>Examine an original with an aircraft trail or return to a completed stack.</td>
+</tr>
+<tr>
+<td>Check or uncheck its box</td>
+<td>Whether that original enters subsequent calculations</td>
+<td>Leave out a shaken shot while keeping it in the project.</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> + click several rows</td>
+<td>A selection of separate rows</td>
+<td>Choose several entries to remove through the context menu.</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd> + click</td>
+<td>A selection of consecutive rows</td>
+<td>Select part of the list without choosing every photograph individually.</td>
+</tr>
+</tbody>
+</table></div>
+<p>When you select several originals, the last added to the selection becomes active for per-photo controls. Other highlighted rows remain selected, but they do not restrict stacking to that group: processing uses originals with their inclusion boxes checked. A single click returns you to one selected row.</p>
+<p>The <strong>Develop</strong> or <strong>Light pollution</strong> link also does not use highlighting as its destination list. It shares the active original's settings with other originals included through their checkboxes. Review those boxes before enabling the link, even if only one row is highlighted. <strong>Final images</strong> stay outside this synchronization.</p>
+<p>In Timelapse, inclusion boxes are only the first selection. Range, frame step and, where applicable, endpoints reserved for cleanup references are applied afterward. This is why the original count in Frames can differ from the video's output count.</p>
+<h3 id="formats-order-and-photo-selection">Formats, order and photo selection</h3>
+<p>You can import several files at once in JPG/JPEG, PNG, TIFF/TIF, Nikon NEF, Fujifilm RAF, Sony ARW/SRF/SR2 and Canon CRW/CR2/CR3. For Sony and Canon, compatibility depends on the camera and encoding supported by the bundled LibRaw version. Convert other RAW formats, HEIC and XISF to a supported format first.</p>
+<p>Import skips paths already added and sorts each batch by name/path. Later batches are appended, so importing a whole sequence together with zero-padded names helps preserve chronological order. This matters because the list does not support rearranging photographs by dragging them.</p>
+<p><strong>Uncheck</strong> a photo to leave it out of processing while keeping it in the project. To remove its project reference:</p>
+<ol>
+<li>Select one or more rows with <kbd>Ctrl</kbd> or <kbd>Shift</kbd>.</li>
+<li>Right-click and choose <strong>Remove from stack</strong>.</li>
+<li>Stack again for a result using the new list.</li>
+</ol>
+<p>Neither removal nor unchecking deletes files from disk. Completed final versions are kept too. Import a removed photo again to restore its entry.</p>
+<p>While import or detection finishes, you can continue browsing photos that have already loaded. Use this time to check for read errors or different image sizes. Photos that cannot be read will not be processed, and you will need to exclude incompatible dimensions because the app does not resize photographs for stacking.</p>
+<p>During detection, the trail counters group candidates by type. Wait for temporal validation to finish before treating those figures as final.</p>
+<p>When you are ready to work on another sequence, save the changes you want to keep and create a new project. If the current project contains photographs, the app asks for confirmation before clearing it.</p>
+<figure class="app-shot"><a class="zoom-image" href="../manual-assets/import-frames.en.jpg" target="_blank" rel="noopener" aria-label="Enlarge screenshot: Imported photographs: the second frame is unchecked and remains in the project. Add images and folder buttons are in the top toolbar."><img src="../manual-assets/import-frames.en.jpg" alt="Imported photographs: the second frame is unchecked and remains in the project. Add images and folder buttons are in the top toolbar." loading="lazy" decoding="async" width="1800" height="1175"><span class="zoom-label">Enlarge screenshot ↗</span></a><figcaption>Imported photographs: the second frame is unchecked and remains in the project. Add images and folder buttons are in the top toolbar.</figcaption></figure></article><section class="related-topics" aria-labelledby="related-title"><h2 id="related-title">Continue exploring</h2><div class="topic-cards"><a class="topic-card" data-topic data-group="start" href="../manual-pages/first-stack.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/><path d="m9 8 2 2 4-4"/></svg><strong>Your first stack<span aria-hidden="true">→</span></strong><span>If you are unsure which settings you need, make a stack with effects off first. It will show you what needs attention. Then change one thing at a time so you can tell…</span><small>Read topic →</small></a><a class="topic-card" data-topic data-group="start" href="../manual-pages/projects.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h13l4 4v14H3V3h1ZM7 3v6h10V3M7 21v-8h10v8"/></svg><strong>Projects and recovery<span aria-hidden="true">→</span></strong><span>The project is your StarTrail Studio working file. It stores your decisions—included photos, cleanup, masks and settings—and completed stacking versions. An exported i…</span><small>Read topic →</small></a></div></section><nav class="article-pagination" aria-label="Continue reading"><a href="../manual-pages/workspace.en.html"><small>← Previous</small><strong>Workspace, language and theme</strong></a><a href="../manual-pages/viewer.en.html"><small>Next →</small><strong>Viewer and photographic information</strong></a></nav>
+<footer class="site-footer"><strong>StarTrail Studio</strong><span>Local processing. Your originals are preserved.</span><nav aria-label="Footer navigation"><a href="../USER_GUIDE.en.html">Home</a><a href="../START.en.html" aria-current="location">Getting started</a><a href="../TRAILS.en.html">Trails</a><a href="../TIMELAPSE.en.html">Timelapse</a><a href="../REFERENCE.en.html">Reference</a></nav></footer></div>
+</main>
+</div>
+<dialog class="contents-dialog" id="contents-dialog" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Contents</h2><button type="button" class="close-contents">Close ×</button></div><div class="sidebar-meta"><span>v0.1.0 · Available offline</span><button class="print-button" type="button">Print / PDF</button></div><div class="search-wrap"><label for="guide-search">Find a topic</label><input type="search" id="guide-search" placeholder="Masks, export…" aria-controls="contents" autocomplete="off"><p id="search-empty" class="empty" hidden role="status">No matching topics.</p></div><nav class="module-tabs" aria-label="Sections"><a href="../USER_GUIDE.en.html">Home</a><a href="../START.en.html" aria-current="location">Getting started</a><a href="../TRAILS.en.html">Trails</a><a href="../TIMELAPSE.en.html">Timelapse</a><a href="../REFERENCE.en.html">Reference</a></nav><nav class="contents" id="contents" aria-label="Documentation"><a class="nav-group" href="../START.en.html">Getting started</a><a data-chapter="chapter-01" href="../manual-pages/installation.en.html">Installation, updates and removal</a><a data-chapter="chapter-02" href="../manual-pages/first-stack.en.html">Your first stack</a><a data-chapter="chapter-03" href="../manual-pages/workspace.en.html">Workspace, language and theme</a><a data-chapter="chapter-04" href="../manual-pages/import.en.html" aria-current="page">Importing and selecting photographs</a><a data-chapter="chapter-05" href="../manual-pages/viewer.en.html">Viewer and photographic information</a><a data-chapter="chapter-06" href="../manual-pages/develop.en.html">Basic development and RGB histogram</a><a data-chapter="chapter-07" href="../manual-pages/projects.en.html">Projects and recovery</a><a class="nav-group" href="../TRAILS.en.html">Trails</a><a data-chapter="chapter-08" href="../manual-pages/stacking.en.html">Stacking and alignment</a><a data-chapter="chapter-09" href="../manual-pages/comet.en.html">Comet mode and cumulative saving</a><a data-chapter="chapter-10" href="../manual-pages/trail-cleanup.en.html">Detecting and cleaning aircraft, satellites and other trails</a><a data-chapter="chapter-11" href="../manual-pages/star-removal.en.html">Remove stars and keep other trails</a><a data-chapter="chapter-12" href="../manual-pages/sky-mask.en.html">Sky mask, quality and reconstruction</a><a data-chapter="chapter-13" href="../manual-pages/light-pollution.en.html">Light pollution</a><a class="nav-group" href="../TIMELAPSE.en.html">Timelapse</a><a data-chapter="chapter-14" href="../manual-pages/timelapse-sequence.en.html">Timelapse: selection, framing and animation</a><a data-chapter="chapter-15" href="../manual-pages/timelapse-exposure.en.html">Exposure, deflicker and playback</a><a class="nav-group" href="../REFERENCE.en.html">Reference</a><a data-chapter="chapter-16" href="../manual-pages/export.en.html">Exporting images and videos</a><a data-chapter="chapter-17" href="../manual-pages/windows-progress.en.html">Progress on the Windows taskbar</a><a data-chapter="chapter-18" href="../manual-pages/shortcuts.en.html">Keyboard shortcuts</a><a data-chapter="chapter-19" href="../manual-pages/troubleshooting.en.html">Troubleshooting and limits</a><a data-chapter="chapter-20" href="../manual-pages/workflows.en.html">Suggested workflows and glossary</a></nav></dialog>
+<dialog class="image-dialog" aria-label="Enlarged screenshot"><div class="dialog-head"><p></p><button class="close-image" type="button" autofocus>Close ×</button></div><div class="image-scroll" tabindex="0" role="region" aria-label="Enlarged screenshot"><img alt=""></div><div class="zoom-controls"><button type="button" data-zoom="fit">Fit</button><button type="button" data-zoom="actual">100%</button></div></dialog>
+</body></html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Development brings together adjustments to light, color and detail. You can use it at two stages:">
+<title>Basic development and RGB histogram — StarTrail Studio</title>
+<link rel="icon" type="image/x-icon" href="../manual-assets/startrails.ico">
+<link rel="stylesheet" href="../manual-assets/guide.css?v=08231ffc3e4f">
+<script src="../manual-assets/guide.js?v=b0445aad82df" defer></script>
+</head>
+<body class="a guide" data-module="start" data-chapter="chapter-06">
+<a class="skip" href="#manual">Skip to content</a>
+<div class="shell">
+<header class="site-header topbar">
+<a class="brand" href="../USER_GUIDE.en.html"><img src="../manual-assets/startrails-64.png" width="37" height="37" alt="" aria-hidden="true"><span>StarTrail <strong>Studio</strong></span></a>
+<nav class="primary-nav" aria-label="User guide"><a class="guide-home-link" href="../USER_GUIDE.en.html">User guide</a><button class="menu-button open-contents" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contents-dialog">☰ Contents</button></nav>
+<nav class="languages" aria-label="Language"><a href="../manual-pages/develop.es.html" lang="es" data-other-language="../manual-pages/develop.es.html">ES</a><a href="../manual-pages/develop.en.html" lang="en" aria-current="page">EN</a></nav>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="manual" class="article-main">
+<header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../USER_GUIDE.en.html">User guide</a><span aria-hidden="true">/</span><a href="../START.en.html">Getting started</a></nav><p class="eyebrow">USER GUIDE · Getting started</p><h1 id="page-title">Basic development and RGB histogram</h1></header>
+<div class="body-content"><article class="chapter" id="chapter-06" aria-labelledby="page-title"><h3 id="develop-a-photo-or-finish-a-stack">Develop a photo or finish a stack</h3>
+<p><strong>Development</strong> brings together adjustments to light, color and detail. You can use it at two stages:</p>
+<ul>
+<li>On <strong>originals</strong>, to prepare what enters the stack—for example, to match a color cast between photos. You will need to stack again afterward.</li>
+<li>On a <strong>Final image</strong>, to give that version the finish you like without repeating the calculation.</li>
+</ul>
+<p>If a star was already clipped in the camera, lowering exposure will not bring back its lost color.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Visual goal</th>
+<th>What to try, in order</th>
+<th>Signs of excess</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A less orange or green sky</td>
+<td>Start from <strong>As shot</strong>; then temperature and tint, or the eyedropper on a genuinely neutral area</td>
+<td>Stars and landscape acquire the opposite cast. A polluted sky background is not necessarily neutral.</td>
+</tr>
+<tr>
+<td>Brighten a dark photograph</td>
+<td><strong>Exposure</strong>; then <strong>Shadows</strong> to open the landscape, or select <strong>Ground</strong> to limit the change</td>
+<td>Clipped stars or very visible shadow noise.</td>
+</tr>
+<tr>
+<td>Retain bright stars while recovering the horizon</td>
+<td>Reduce <strong>Highlights</strong> and adjust <strong>Whites</strong> before increasing contrast</td>
+<td>Dull stars or halos around lights.</td>
+</tr>
+<tr>
+<td>A deep sky retaining faint stars</td>
+<td>Adjust <strong>Blacks</strong> moderately; watch the histogram and detail at 100%</td>
+<td>Abrupt black patches and lost faint signal.</td>
+</tr>
+<tr>
+<td>Emphasize detail or reduce haze</td>
+<td><strong>Texture</strong> for fine detail, <strong>Clarity</strong> for local contrast, <strong>Dehaze</strong> for haze</td>
+<td>Grain, hard edges and halos near the horizon.</td>
+</tr>
+<tr>
+<td>More expressive color</td>
+<td>Try <strong>Vibrance</strong> before raising <strong>Saturation</strong> substantially</td>
+<td>Flat, unnatural or clipped colors.</td>
+</tr>
+<tr>
+<td>A monochrome interpretation</td>
+<td>Choose the <strong>Monochrome</strong> profile or <strong>Black and white</strong>, then adjust contrast and endpoints</td>
+<td>Lost separation between sky and landscape.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Try profiles before fine-tuning color because they change the starting appearance. <strong>Auto tone</strong> helps explore a proposal, especially on a dark image; review it and adjust manually. To return to known values, reset the active region and check the settings of the other two regions too.</p>
+<h3 id="brighten-the-ground-without-changing-the-sky">Brighten the ground without changing the sky</h3>
+<p>If the landscape needs light but the sky already looks right, select <strong>Ground</strong> and raise exposure or shadows there. For a different sky balance or contrast, select <strong>Sky</strong>. <strong>Whole image</strong> supplies the common adjustment: regional settings follow it, so a global change still affects both regions.</p>
+<p>Inspect the mask before compensating for a selection error with sliders. A bright strip above trees usually calls for a selection or feathering correction rather than lowering the whole photograph's exposure. Use modest feathering on defined edges and enough transition to avoid an artificial seam.</p>
+<h3 id="use-your-adjustments-on-other-photos">Use your adjustments on other photos</h3>
+<p>The <strong>link</strong> copies adjustments to checked photos and keeps later changes synchronized. To use it:</p>
+<ol>
+<li>Prepare a photo that represents the series well.</li>
+<li>Choose <strong>Whole image</strong>, <strong>Sky</strong> or <strong>Ground</strong>.</li>
+<li>Check the destination photos and enable the link icon.</li>
+<li>Look at another photo near the beginning and end to see how it turned out.</li>
+<li>Disable linking before adjusting a photo on its own; otherwise the other photos change too.</li>
+</ol>
+<p>A <strong>preset</strong> is a set of adjustments saved under a name. It lets you repeat a look in another project without moving every control again. It applies to the active region; review the mask if the framing differs. Choose its name and click <strong>Apply</strong>: selecting it in the list does not change the photo yet.</p>
+<h3 id="where-to-find-the-controls">Where to find the controls</h3>
+<p><strong>RGB histogram</strong> and <strong>Develop · Basic</strong> are at the top of <strong>Trails</strong>. They start expanded; click their headers to collapse them. Hover over a region button to see its name. Each development row has a label, a slider and a value you can type directly.</p>
+<p>In <strong>Trails → Develop · Basic</strong>, you can start with the profile and white balance, move on to exposure and tones, then finish with detail and color. The table “What each development control does” explains the available adjustments. Try <strong>Auto tone</strong> for an initial suggestion, or use <strong>Reset development</strong> to restore neutral values in the active region.</p>
+<p>Hover over a control for help. The link icon sits beside <strong>Whole image</strong>, <strong>Sky</strong> and <strong>Ground</strong>; follow “Use your adjustments on other photos” when you want several shots to share the same development settings.</p>
+<p>To manage presets in <strong>Develop</strong> or <strong>Light pollution</strong>:</p>
+<ul>
+<li><strong>Apply:</strong> choose a name and click <strong>Apply</strong>.</li>
+<li><strong>Save:</strong> click <strong>Save settings as preset</strong> and enter a name. If it already exists, confirm replacement.</li>
+<li><strong>Delete:</strong> select a preset and click <strong>Delete</strong>. It leaves the library without changing the photos.</li>
+</ul>
+<p>Presets are stored on this computer and can be used in other projects. <strong>Develop</strong> presets affect the active region and retain the destination's capture white balance. <strong>Light pollution</strong> presets save activation, strength, gain and transition, but not mask geometry. With a link active, values also reach the checked photos.</p>
+<p>The <strong>RGB histogram</strong> is a graph of the distribution of light and dark tones, with red, green and blue channels overlaid. It helps you see whether too many values are gathering at black or white; clipping indicators flag those extremes. It samples the sRGB view, including visible masks: hide them to judge the photo.</p>
+<p>To locate clipped pixels in the selected image, press and hold either of the two small boxes at the top of the histogram:</p>
+<ul>
+<li><strong>Left box — shadows:</strong> marks pixels with any RGB channel at 0 in <strong>blue</strong>.</li>
+<li><strong>Right box — highlights:</strong> marks pixels with any RGB channel at 255 in <strong>red</strong>.</li>
+</ul>
+<p>The warning stays visible while you hold the mouse button down. Release it to restore the normal image and retain the zoom. These marks are a viewing aid: they do not change your photographs, development settings or exports. They are calculated from the sRGB preview, rather than the original sensor values.</p>
+<p>You can try the controls without each movement applying another adjustment over the previous one. The project retains your chosen values and uses them for both <strong>Trails</strong> viewing and export. Developing a <strong>Final image</strong> reuses its linear stack, while changes to the originals require a new stack to take effect. <strong>Timelapse</strong> has a separate exposure adjustment.</p>
+<p>To adjust white balance, start with <strong>As shot</strong> to retain the original balance, or choose Auto from the dropdown to have the app analyze the image. You can also measure an unclipped neutral patch with the picker. Both the picker and the <strong>Auto tone</strong> wand have icon buttons whose names appear on hover.</p>
+<p><strong>Temperature</strong> runs from 2000 to 25000 K on a blue–amber track. For RAW, its label explains the source: <strong>Camera temp.</strong> uses Kelvin stored by the camera, while Est. temp. is calculated from white balance coefficients and the color matrix. The tooltip shows the capture value. When reliable metadata is unavailable, or you are editing the final stack, <strong>Relative temp.</strong> uses 6500 K as its reference.</p>
+<p>Opening or resetting a photo preserves its initial appearance, and Kelvin synchronization retains each destination photo's own reference. When comparing with another converter, judge the image rather than copying its numbers: StarTrail Studio has its own algorithms and profiles, so values do not match Lightroom Classic.</p>
+<p>When you open a supported RAW, LibRaw reads the sensor data and applies camera white balance without automatic exposure. This is why the first decode can take several seconds and the neutral result may appear darker than the camera JPEG. Compatibility depends on the camera model and compression variant; prepare each stack with photographs of matching dimensions and orientation.</p>
+<p>RAW and all other supported inputs use the high-precision linear engine. Viewing at 100% and exporting both use native resolution, and TIFF can retain 16 bits per channel for further editing. RAW export is unavailable.</p>
+<figure class="app-shot compact-shot"><a class="zoom-image" href="../manual-assets/develop-detail.en.jpg" target="_blank" rel="noopener"><img src="../manual-assets/develop-detail.en.jpg" alt="Develop detail: region selection, presets, profile and white balance for the active photo." loading="lazy" decoding="async" width="400" height="360"></a><figcaption>Develop detail: region selection, presets, profile and white balance for the active photo.</figcaption></figure>
+<h3 id="what-each-development-control-does">What each development control does</h3>
+<p>Select a photograph or <strong>Final image</strong>, then <strong>Whole image</strong>, <strong>Sky</strong> or <strong>Ground</strong>. Drag a slider or enter a value. Compare against neutral settings; <strong>Reset development</strong> affects only the active region.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Profile</strong></td>
+<td><strong>Neutral</strong> is a starting point; <strong>Color</strong> changes color interpretation and <strong>Monochrome</strong> provides a monochrome base. These are custom profiles rather than manufacturer profiles.</td>
+</tr>
+<tr>
+<td>Black &amp; white</td>
+<td>Enable to remove color from the active region.</td>
+</tr>
+<tr>
+<td><strong>White balance</strong></td>
+<td><strong>As shot</strong> retains the starting balance. <strong>Daylight</strong>, <strong>Cloudy</strong>, <strong>Shade</strong>, <strong>Tungsten</strong>, <strong>Fluorescent</strong> and <strong>Flash</strong> are presets. Auto estimates balance; <strong>Custom</strong> allows temperature and tint adjustments.</td>
+</tr>
+<tr>
+<td>Picker</td>
+<td>Click the icon and choose a gray or neutral area, avoiding clipped stars and colored lights. Click the neutral patch to select it and close the picker; <kbd>Escape</kbd> cancels.</td>
+</tr>
+<tr>
+<td><strong>Temperature</strong> and tint</td>
+<td><strong>Temperature</strong> adjusts blue–amber balance; tint adjusts green–magenta. The label identifies the Kelvin source; values do not automatically match other converters.</td>
+</tr>
+<tr>
+<td><strong>Auto tone</strong></td>
+<td>The wand suggests starting tone adjustments; review and edit them.</td>
+</tr>
+<tr>
+<td><strong>Exposure</strong> (−5 to +5 EV)</td>
+<td>Changes overall brightness; avoid clipping bright stars.</td>
+</tr>
+<tr>
+<td><strong>Contrast</strong></td>
+<td>Increases or reduces tonal separation.</td>
+</tr>
+<tr>
+<td><strong>Highlights</strong> / <strong>Shadows</strong></td>
+<td>Adjusts bright and dark regions respectively.</td>
+</tr>
+<tr>
+<td><strong>Whites</strong> / <strong>Blacks</strong></td>
+<td>Adjusts tonal extremes; watch histogram clipping indicators.</td>
+</tr>
+<tr>
+<td><strong>Texture</strong> / <strong>Clarity</strong></td>
+<td>Changes fine detail or local contrast; strong settings can emphasize noise and halos.</td>
+</tr>
+<tr>
+<td><strong>Dehaze</strong></td>
+<td>Changes haze contrast; inspect the background and horizon.</td>
+</tr>
+<tr>
+<td><strong>Vibrance</strong> / <strong>Saturation</strong></td>
+<td>Changes color strength; <strong>Vibrance</strong> is more selective. This differs from cleaning or noise reduction strength.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tone, contrast, detail and color percentage controls allow −100 to +100. The histogram shows the sRGB preview: hide masks to assess the photograph. A clipping indicator reflects values at the preview extremes and does not replace inspection at 100%.</p>
+<h3 id="whole-image-sky-ground-and-synchronization">Whole image, sky, ground and synchronization</h3>
+<p>Edit the selection in the main viewer. Enable <strong>All photos</strong> to apply the same mask to every original in the project, including unchecked photos. Leave it off to save the selection only for the active photo.</p>
+<p>When framing or the horizon changes between shots, add <strong>Detect per photo</strong> to obtain an independent mask for each photograph. In that case, edits to the active photo are not copied, so review the proposals. These two checkboxes determine how masks are saved; the link separately synchronizes development values between checked photos.</p>
+<p>Use the three development icon buttons to choose <strong>Whole image</strong>, <strong>Sky</strong> or <strong>Ground</strong>. The highlighted border marks where you are working, and hovering over a button shows its name.</p>
+<p>Each photo keeps independent settings for all three regions. Whole-image development is applied first, then sky and ground are blended using the shared mask and its feathered inverse. If there is no mask yet, choosing a region opens the editor so you can prepare one.</p>
+<p>The link copies only the active region's settings and keeps other regions and masks. While it stays on, <strong>Reset</strong> also reaches checked photos. <strong>Develop</strong> and <strong>Light pollution</strong> links start off when you open a project.</p>
+<p>Editing or synchronizing originals changes what will enter the next stack, so stack again to see the result. Final-image development is applied after that calculation and can be adjusted without repeating it; final versions also stay outside photo synchronization. If framing changes, check the mask too, since it belongs to the sequence's reference framing.</p>
+<figure class="app-shot"><a class="zoom-image" href="../manual-assets/develop.en.jpg" target="_blank" rel="noopener" aria-label="Enlarge screenshot: Regional development: select Whole image, Sky or Ground before changing controls."><img src="../manual-assets/develop.en.jpg" alt="Regional development: select Whole image, Sky or Ground before changing controls." loading="lazy" decoding="async" width="1800" height="1175"><span class="zoom-label">Enlarge screenshot ↗</span></a><figcaption>Regional development: select Whole image, Sky or Ground before changing controls.</figcaption></figure><figure class="app-shot"><a class="zoom-image" href="../manual-assets/develop-mask.en.jpg" target="_blank" rel="noopener" aria-label="Enlarge screenshot: Sky selection in Develop: mask in the viewer and editing toolbar with All photos. Apply or discard before continuing."><img src="../manual-assets/develop-mask.en.jpg" alt="Sky selection in Develop: mask in the viewer and editing toolbar with All photos. Apply or discard before continuing." loading="lazy" decoding="async" width="1800" height="1175"><span class="zoom-label">Enlarge screenshot ↗</span></a><figcaption>Sky selection in Develop: mask in the viewer and editing toolbar with All photos. Apply or discard before continuing.</figcaption></figure></article><section class="related-topics" aria-labelledby="related-title"><h2 id="related-title">Continue exploring</h2><div class="topic-cards"><a class="topic-card" data-topic data-group="start" href="../manual-pages/first-stack.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/><path d="m9 8 2 2 4-4"/></svg><strong>Your first stack<span aria-hidden="true">→</span></strong><span>If you are unsure which settings you need, make a stack with effects off first. It will show you what needs attention. Then change one thing at a time so you can tell…</span><small>Read topic →</small></a><a class="topic-card" data-topic data-group="start" href="../manual-pages/import.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="m3 17 4-4 3 3 3-2 4 4M14 4h7m-3.5-3.5v7"/><circle cx="7" cy="11" r="1"/></svg><strong>Importing and selecting photographs<span aria-hidden="true">→</span></strong><span>A sequence is a set of photographs processed together. For regular trails, use consecutive photos of the same size and keep the framing consistent.</span><small>Read topic →</small></a><a class="topic-card" data-topic data-group="start" href="../manual-pages/projects.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h13l4 4v14H3V3h1ZM7 3v6h10V3M7 21v-8h10v8"/></svg><strong>Projects and recovery<span aria-hidden="true">→</span></strong><span>The project is your StarTrail Studio working file. It stores your decisions—included photos, cleanup, masks and settings—and completed stacking versions. An exported i…</span><small>Read topic →</small></a></div></section><nav class="article-pagination" aria-label="Continue reading"><a href="../manual-pages/viewer.en.html"><small>← Previous</small><strong>Viewer and photographic information</strong></a><a href="../manual-pages/projects.en.html"><small>Next →</small><strong>Projects and recovery</strong></a></nav>
+<footer class="site-footer"><strong>StarTrail Studio</strong><span>Local processing. Your originals are preserved.</span><nav aria-label="Footer navigation"><a href="../USER_GUIDE.en.html">Home</a><a href="../START.en.html" aria-current="location">Getting started</a><a href="../TRAILS.en.html">Trails</a><a href="../TIMELAPSE.en.html">Timelapse</a><a href="../REFERENCE.en.html">Reference</a></nav></footer></div>
+</main>
+</div>
+<dialog class="contents-dialog" id="contents-dialog" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Contents</h2><button type="button" class="close-contents">Close ×</button></div><div class="sidebar-meta"><span>v0.1.0 · Available offline</span><button class="print-button" type="button">Print / PDF</button></div><div class="search-wrap"><label for="guide-search">Find a topic</label><input type="search" id="guide-search" placeholder="Masks, export…" aria-controls="contents" autocomplete="off"><p id="search-empty" class="empty" hidden role="status">No matching topics.</p></div><nav class="module-tabs" aria-label="Sections"><a href="../USER_GUIDE.en.html">Home</a><a href="../START.en.html" aria-current="location">Getting started</a><a href="../TRAILS.en.html">Trails</a><a href="../TIMELAPSE.en.html">Timelapse</a><a href="../REFERENCE.en.html">Reference</a></nav><nav class="contents" id="contents" aria-label="Documentation"><a class="nav-group" href="../START.en.html">Getting started</a><a data-chapter="chapter-01" href="../manual-pages/installation.en.html">Installation, updates and removal</a><a data-chapter="chapter-02" href="../manual-pages/first-stack.en.html">Your first stack</a><a data-chapter="chapter-03" href="../manual-pages/workspace.en.html">Workspace, language and theme</a><a data-chapter="chapter-04" href="../manual-pages/import.en.html">Importing and selecting photographs</a><a data-chapter="chapter-05" href="../manual-pages/viewer.en.html">Viewer and photographic information</a><a data-chapter="chapter-06" href="../manual-pages/develop.en.html" aria-current="page">Basic development and RGB histogram</a><a data-chapter="chapter-07" href="../manual-pages/projects.en.html">Projects and recovery</a><a class="nav-group" href="../TRAILS.en.html">Trails</a><a data-chapter="chapter-08" href="../manual-pages/stacking.en.html">Stacking and alignment</a><a data-chapter="chapter-09" href="../manual-pages/comet.en.html">Comet mode and cumulative saving</a><a data-chapter="chapter-10" href="../manual-pages/trail-cleanup.en.html">Detecting and cleaning aircraft, satellites and other trails</a><a data-chapter="chapter-11" href="../manual-pages/star-removal.en.html">Remove stars and keep other trails</a><a data-chapter="chapter-12" href="../manual-pages/sky-mask.en.html">Sky mask, quality and reconstruction</a><a data-chapter="chapter-13" href="../manual-pages/light-pollution.en.html">Light pollution</a><a class="nav-group" href="../TIMELAPSE.en.html">Timelapse</a><a data-chapter="chapter-14" href="../manual-pages/timelapse-sequence.en.html">Timelapse: selection, framing and animation</a><a data-chapter="chapter-15" href="../manual-pages/timelapse-exposure.en.html">Exposure, deflicker and playback</a><a class="nav-group" href="../REFERENCE.en.html">Reference</a><a data-chapter="chapter-16" href="../manual-pages/export.en.html">Exporting images and videos</a><a data-chapter="chapter-17" href="../manual-pages/windows-progress.en.html">Progress on the Windows taskbar</a><a data-chapter="chapter-18" href="../manual-pages/shortcuts.en.html">Keyboard shortcuts</a><a data-chapter="chapter-19" href="../manual-pages/troubleshooting.en.html">Troubleshooting and limits</a><a data-chapter="chapter-20" href="../manual-pages/workflows.en.html">Suggested workflows and glossary</a></nav></dialog>
+<dialog class="image-dialog" aria-label="Enlarged screenshot"><div class="dialog-head"><p></p><button class="close-image" type="button" autofocus>Close ×</button></div><div class="image-scroll" tabindex="0" role="region" aria-label="Enlarged screenshot"><img alt=""></div><div class="zoom-controls"><button type="button" data-zoom="fit">Fit</button><button type="button" data-zoom="actual">100%</button></div></dialog>
+</body></html>

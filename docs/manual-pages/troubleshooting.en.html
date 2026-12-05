@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="To find the cause, try a few photos that show the problem and change one setting at a time. Keep the project and an earlier version for comparison.">
+<title>Troubleshooting and limits — StarTrail Studio</title>
+<link rel="icon" type="image/x-icon" href="../manual-assets/startrails.ico">
+<link rel="stylesheet" href="../manual-assets/guide.css?v=08231ffc3e4f">
+<script src="../manual-assets/guide.js?v=b0445aad82df" defer></script>
+</head>
+<body class="a guide" data-module="reference" data-chapter="chapter-19">
+<a class="skip" href="#manual">Skip to content</a>
+<div class="shell">
+<header class="site-header topbar">
+<a class="brand" href="../USER_GUIDE.en.html"><img src="../manual-assets/startrails-64.png" width="37" height="37" alt="" aria-hidden="true"><span>StarTrail <strong>Studio</strong></span></a>
+<nav class="primary-nav" aria-label="User guide"><a class="guide-home-link" href="../USER_GUIDE.en.html">User guide</a><button class="menu-button open-contents" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contents-dialog">☰ Contents</button></nav>
+<nav class="languages" aria-label="Language"><a href="../manual-pages/troubleshooting.es.html" lang="es" data-other-language="../manual-pages/troubleshooting.es.html">ES</a><a href="../manual-pages/troubleshooting.en.html" lang="en" aria-current="page">EN</a></nav>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="manual" class="article-main">
+<header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../USER_GUIDE.en.html">User guide</a><span aria-hidden="true">/</span><a href="../REFERENCE.en.html">Reference</a></nav><p class="eyebrow">USER GUIDE · Reference</p><h1 id="page-title">Troubleshooting and limits</h1></header>
+<div class="body-content"><article class="chapter" id="chapter-19" aria-labelledby="page-title"><h3 id="when-the-result-is-not-what-you-expected">When the result is not what you expected</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Unexpected result</th>
+<th>Focused check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Changing an effect exports the same image</td>
+<td>Check whether an older <strong>Final image</strong> is selected. Stack again and select the new version.</td>
+</tr>
+<tr>
+<td>Comet darkens the landscape</td>
+<td>Review the sky mask and <strong>Ground</strong> method; compare with comet off.</td>
+</tr>
+<tr>
+<td>Comet or filling cannot be enabled</td>
+<td>Choose <strong>Lighten</strong> for <strong>Sky</strong>; other methods retain values without applying them.</td>
+</tr>
+<tr>
+<td><strong>Ground</strong> comes from the wrong photo</td>
+<td>Check <strong>Reference photo</strong> immediately before <strong>Stack</strong> and select the intended original.</td>
+</tr>
+<tr>
+<td>Averaging attenuates my stars</td>
+<td>Use <strong>Lighten</strong> for <strong>Sky</strong>; reserve <strong>Mean with rejection</strong> for static regions when you want arcs.</td>
+</tr>
+<tr>
+<td>A seam appears on the horizon</td>
+<td>Review that effect's mask, feathering and regional adjustment strength.</td>
+</tr>
+<tr>
+<td>Noise reduction doubles stars</td>
+<td>Lower strength or neighbors, compare without reduction, and inspect signal and mask.</td>
+</tr>
+<tr>
+<td>Filling bridges different stars</td>
+<td>Compare Before/Result and reconstruction; lower the interval or use Conservative.</td>
+</tr>
+<tr>
+<td>Pollution correction removes diffuse structure</td>
+<td>Lower strength and inspect the mask; structure may have been interpreted as background.</td>
+</tr>
+<tr>
+<td>The series abruptly changes color or brightness</td>
+<td>Review per-photo development, links and <strong>Apply photo development</strong> before increasing deflicker.</td>
+</tr>
+<tr>
+<td>The video loses its beginning or end</td>
+<td>Check range, step and use of endpoints as cleanup references.</td>
+</tr>
+<tr>
+<td>Stack is unavailable for one photo</td>
+<td>Export its development; ordinary stacking needs more than one input.</td>
+</tr>
+</tbody>
+</table></div>
+<p>To find the cause, try a few photos that show the problem and change one setting at a time. Keep the project and an earlier version for comparison.</p>
+<h3 id="other-problems-and-limits">Other problems and limits</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stack/detect is disabled</td>
+<td>Finish the active operation and include valid, same-size photographs. Detection requires at least three.</td>
+</tr>
+<tr>
+<td>A correction is not visible</td>
+<td>Check its toggle, candidate selection and analysis validity; restack or regenerate the preview.</td>
+</tr>
+<tr>
+<td>Early comet output is dark</td>
+<td>Cumulative steps include only photographs already processed with their final weights.</td>
+</tr>
+<tr>
+<td>A mask includes landscape</td>
+<td>Edit it before reconstruction or background correction; automatic proposals are not infallible.</td>
+</tr>
+<tr>
+<td>Alignment fails</td>
+<td>Use textured foreground or disable alignment; rotation and perspective are unsupported.</td>
+</tr>
+<tr>
+<td>Project photographs are missing</td>
+<td>Restore their original paths or import them into another project.</td>
+</tr>
+<tr>
+<td>High memory use or slow processing</td>
+<td>Try fewer frames, disable advanced reconstruction and close other apps. Native-resolution output is more demanding than preview.</td>
+</tr>
+<tr>
+<td>MP4 export fails</td>
+<td>Check free space, destination and Windows multimedia components; export a sequence instead.</td>
+</tr>
+<tr>
+<td>An error dialog appears</td>
+<td>Copy the details and note photos, settings and version. Logs are in <code>%LOCALAPPDATA%\StarTrail Studio\Logs</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>If your workflow relies on other RAW formats, dark/bias/flat calibration or general curve editing, prepare or finish that work in another tool: StarTrail Studio does not include those features. It also has no automatic updates or cloud synchronization. You can work without signing in, and processing does not send photographs to external services.</p>
+<p>Detection and reconstruction accuracy depend on the scene, so inspect corrected areas before treating an export as final.</p>
+<figure class="app-shot"><a class="zoom-image" href="../manual-assets/sky-mask.en.jpg" target="_blank" rel="noopener" aria-label="Enlarge screenshot: If the mask includes landscape or misses sky areas, inspect the edge and refine it with the brushes before applying."><img src="../manual-assets/sky-mask.en.jpg" alt="If the mask includes landscape or misses sky areas, inspect the edge and refine it with the brushes before applying." loading="lazy" decoding="async" width="1800" height="1175"><span class="zoom-label">Enlarge screenshot ↗</span></a><figcaption>If the mask includes landscape or misses sky areas, inspect the edge and refine it with the brushes before applying.</figcaption></figure></article><section class="related-topics" aria-labelledby="related-title"><h2 id="related-title">Continue exploring</h2><div class="topic-cards"><a class="topic-card" data-topic data-group="start" href="../manual-pages/projects.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h13l4 4v14H3V3h1ZM7 3v6h10V3M7 21v-8h10v8"/></svg><strong>Projects and recovery<span aria-hidden="true">→</span></strong><span>The project is your StarTrail Studio working file. It stores your decisions—included photos, cleanup, masks and settings—and completed stacking versions. An exported i…</span><small>Read topic →</small></a><a class="topic-card" data-topic data-group="reference" href="../manual-pages/export.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4M4 13v8h16v-8"/></svg><strong>Exporting images and videos<span aria-hidden="true">→</span></strong><span>With a Final image selected, Export saves that version and its development even if you have changed settings for the next stack. To obtain those changes, click Stack a…</span><small>Read topic →</small></a></div></section><nav class="article-pagination" aria-label="Continue reading"><a href="../manual-pages/shortcuts.en.html"><small>← Previous</small><strong>Keyboard shortcuts</strong></a><a href="../manual-pages/workflows.en.html"><small>Next →</small><strong>Suggested workflows and glossary</strong></a></nav>
+<footer class="site-footer"><strong>StarTrail Studio</strong><span>Local processing. Your originals are preserved.</span><nav aria-label="Footer navigation"><a href="../USER_GUIDE.en.html">Home</a><a href="../START.en.html">Getting started</a><a href="../TRAILS.en.html">Trails</a><a href="../TIMELAPSE.en.html">Timelapse</a><a href="../REFERENCE.en.html" aria-current="location">Reference</a></nav></footer></div>
+</main>
+</div>
+<dialog class="contents-dialog" id="contents-dialog" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Contents</h2><button type="button" class="close-contents">Close ×</button></div><div class="sidebar-meta"><span>v0.1.0 · Available offline</span><button class="print-button" type="button">Print / PDF</button></div><div class="search-wrap"><label for="guide-search">Find a topic</label><input type="search" id="guide-search" placeholder="Masks, export…" aria-controls="contents" autocomplete="off"><p id="search-empty" class="empty" hidden role="status">No matching topics.</p></div><nav class="module-tabs" aria-label="Sections"><a href="../USER_GUIDE.en.html">Home</a><a href="../START.en.html">Getting started</a><a href="../TRAILS.en.html">Trails</a><a href="../TIMELAPSE.en.html">Timelapse</a><a href="../REFERENCE.en.html" aria-current="location">Reference</a></nav><nav class="contents" id="contents" aria-label="Documentation"><a class="nav-group" href="../START.en.html">Getting started</a><a data-chapter="chapter-01" href="../manual-pages/installation.en.html">Installation, updates and removal</a><a data-chapter="chapter-02" href="../manual-pages/first-stack.en.html">Your first stack</a><a data-chapter="chapter-03" href="../manual-pages/workspace.en.html">Workspace, language and theme</a><a data-chapter="chapter-04" href="../manual-pages/import.en.html">Importing and selecting photographs</a><a data-chapter="chapter-05" href="../manual-pages/viewer.en.html">Viewer and photographic information</a><a data-chapter="chapter-06" href="../manual-pages/develop.en.html">Basic development and RGB histogram</a><a data-chapter="chapter-07" href="../manual-pages/projects.en.html">Projects and recovery</a><a class="nav-group" href="../TRAILS.en.html">Trails</a><a data-chapter="chapter-08" href="../manual-pages/stacking.en.html">Stacking and alignment</a><a data-chapter="chapter-09" href="../manual-pages/comet.en.html">Comet mode and cumulative saving</a><a data-chapter="chapter-10" href="../manual-pages/trail-cleanup.en.html">Detecting and cleaning aircraft, satellites and other trails</a><a data-chapter="chapter-11" href="../manual-pages/star-removal.en.html">Remove stars and keep other trails</a><a data-chapter="chapter-12" href="../manual-pages/sky-mask.en.html">Sky mask, quality and reconstruction</a><a data-chapter="chapter-13" href="../manual-pages/light-pollution.en.html">Light pollution</a><a class="nav-group" href="../TIMELAPSE.en.html">Timelapse</a><a data-chapter="chapter-14" href="../manual-pages/timelapse-sequence.en.html">Timelapse: selection, framing and animation</a><a data-chapter="chapter-15" href="../manual-pages/timelapse-exposure.en.html">Exposure, deflicker and playback</a><a class="nav-group" href="../REFERENCE.en.html">Reference</a><a data-chapter="chapter-16" href="../manual-pages/export.en.html">Exporting images and videos</a><a data-chapter="chapter-17" href="../manual-pages/windows-progress.en.html">Progress on the Windows taskbar</a><a data-chapter="chapter-18" href="../manual-pages/shortcuts.en.html">Keyboard shortcuts</a><a data-chapter="chapter-19" href="../manual-pages/troubleshooting.en.html" aria-current="page">Troubleshooting and limits</a><a data-chapter="chapter-20" href="../manual-pages/workflows.en.html">Suggested workflows and glossary</a></nav></dialog>
+<dialog class="image-dialog" aria-label="Enlarged screenshot"><div class="dialog-head"><p></p><button class="close-image" type="button" autofocus>Close ×</button></div><div class="image-scroll" tabindex="0" role="region" aria-label="Enlarged screenshot"><img alt=""></div><div class="zoom-controls"><button type="button" data-zoom="fit">Fit</button><button type="button" data-zoom="actual">100%</button></div></dialog>
+</body></html>

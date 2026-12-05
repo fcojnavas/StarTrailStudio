@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A timelapse plays many photos in succession to show a night&#39;s events in seconds. Choose how time appears to pass:">
+<title>Timelapse: selection, framing and animation — StarTrail Studio</title>
+<link rel="icon" type="image/x-icon" href="../manual-assets/startrails.ico">
+<link rel="stylesheet" href="../manual-assets/guide.css?v=08231ffc3e4f">
+<script src="../manual-assets/guide.js?v=b0445aad82df" defer></script>
+</head>
+<body class="a guide" data-module="timelapse" data-chapter="chapter-14">
+<a class="skip" href="#manual">Skip to content</a>
+<div class="shell">
+<header class="site-header topbar">
+<a class="brand" href="../USER_GUIDE.en.html"><img src="../manual-assets/startrails-64.png" width="37" height="37" alt="" aria-hidden="true"><span>StarTrail <strong>Studio</strong></span></a>
+<nav class="primary-nav" aria-label="User guide"><a class="guide-home-link" href="../USER_GUIDE.en.html">User guide</a><button class="menu-button open-contents" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contents-dialog">☰ Contents</button></nav>
+<nav class="languages" aria-label="Language"><a href="../manual-pages/timelapse-sequence.es.html" lang="es" data-other-language="../manual-pages/timelapse-sequence.es.html">ES</a><a href="../manual-pages/timelapse-sequence.en.html" lang="en" aria-current="page">EN</a></nav>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="manual" class="article-main">
+<header class="article-header"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../USER_GUIDE.en.html">User guide</a><span aria-hidden="true">/</span><a href="../TIMELAPSE.en.html">Timelapse</a></nav><p class="eyebrow">USER GUIDE · Timelapse</p><h1 id="page-title">Timelapse: selection, framing and animation</h1></header>
+<div class="body-content"><article class="chapter" id="chapter-14" aria-labelledby="page-title"><h3 id="choose-how-the-stars-will-appear">Choose how the stars will appear</h3>
+<p>A <strong>timelapse</strong> plays many photos in succession to show a night's events in seconds. Choose how time appears to pass:</p>
+<ul>
+<li><strong>Normal:</strong> each photo replaces the previous one. Stars move over the landscape.</li>
+<li><strong>Accumulative:</strong> each frame keeps what has been stacked so far. Arcs gradually appear.</li>
+<li><strong>Moving trails:</strong> only the latest N photos remain. Heads advance and older parts disappear, like tails traveling across the sky.</li>
+</ul>
+<p>Start with <strong>Normal</strong> at 25 FPS. For a drawing animation, choose <strong>Accumulative</strong> and inspect the beginning and end. For tails traveling across the sky, choose <strong>Moving trails</strong> and start with a 30-photo window: a shorter window retains less path; a larger window keeps more history. If the window covers the full selection, early stages may resemble accumulation.</p>
+<p>Comet adds temporal fading to trail modes. It does not extend the window or change source photographs. Define a mask to protect foreground and compare without comet first. In <strong>Normal</strong>, reconstruction and stacking options do not build arcs between output frames.</p>
+<h3 id="control-growth-and-comet-fading">Control growth and comet fading</h3>
+<p>In <strong>Sequence and animation</strong>, <strong>Growth (s; 0 = automatic)</strong> sets how long trails take to grow. In Accumulative, short durations group contributions from several photos per output without omitting them; long durations repeat states without motion interpolation. For example, 600 photos over 12 seconds at 25 FPS produce 300 output frames. Keep <strong>Frame step</strong> at 1 to retain all photos.</p>
+<p>Use <strong>Intro without trails (s)</strong> if you want to present the moving sky first. This part plays individual photographs, then accumulation begins with the last intro shot; earlier photographs do not contribute to the final trail. With a short sequence, states repeat and a later shot is reserved so growth remains possible. A single photograph has no animated intro.</p>
+<p>At the other end of the video, <strong>Hold final result (s)</strong> freezes the last stack, including its comet, to leave time to view it. These timings and growth duration accept 0–3600 seconds, rounded to complete frames. Use 0 to omit the intro or hold. The controls apply to trail animations: Normal ignores them, and Moving trails supports duration and hold but no intro without trails.</p>
+<p>To add comet fading to accumulation, define the sky mask and enable <strong>Comet fading</strong> in <strong>Trails and reconstruction</strong>. Then decide how the tail should accompany the growth: under <strong>Tail type</strong>, <strong>Proportional to trail</strong> lengthens with the stack and expresses length as a percentage, while <strong>Fixed length</strong> uses age in selected shots.</p>
+<p>Once you have chosen the shape, refine its brightness with <strong>Fade curve</strong> and <strong>Minimum brightness (%)</strong>. The first changes the curve—1 is linear and higher values emphasize the head—while the second determines how much older signal remains, from 0 to let it disappear to 100 to remove fading. In Moving trails, that signal remains only while its shot is within the window.</p>
+<p>To fade stars while retaining the background, temporal comet estimates that background first and applies fading to stellar signal. This keeps the head at full intensity and preserves the chosen foreground method, but requires more processing passes. With few shots or persistent clouds, inspect the estimate carefully. Trails comet controls are independent.</p>
+<p>After generating the preview, <strong>Start</strong>, <strong>25 %</strong>, <strong>50 %</strong>, <strong>75 %</strong> and <strong>End</strong> inspect growth checkpoints, excluding intro and hold. Regenerate the preview after editing settings. Controls persist with the project. The default configuration uses automatic duration with no intro or hold.</p>
+<figure class="app-shot compact-shot"><a class="zoom-image" href="../manual-assets/animation-detail.en.jpg" target="_blank" rel="noopener"><img src="../manual-assets/animation-detail.en.jpg" alt="Sequence and animation detail in Accumulative mode: range, introduction, growth and final hold." loading="lazy" decoding="async" width="400" height="380"></a><figcaption>Sequence and animation detail in Accumulative mode: range, introduction, growth and final hold.</figcaption></figure>
+<h3 id="what-you-can-create-with-these-tools">What you can create with these tools</h3>
+<p>Choose the result you want to show first, then adjust the pace and tail appearance:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Starting configuration</th>
+<th>What I will see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show the full night's arcs being drawn</td>
+<td><strong>Accumulative</strong>, comet off, intro without trails at 0</td>
+<td>Each output adds path and retains previous contributions without temporal fading.</td>
+</tr>
+<tr>
+<td>Draw arcs with a bright head and a growing tail</td>
+<td><strong>Accumulative</strong>, comet on, <strong>Proportional to trail</strong> tail</td>
+<td>Trails grow while their older parts become fainter. A minimum brightness above 0 helps retain a visible history.</td>
+</tr>
+<tr>
+<td>Follow a head with a tail of stable length</td>
+<td><strong>Accumulative</strong>, comet on, <strong>Fixed length</strong>, minimum brightness at 0</td>
+<td>Older signal fades according to its age, even though it remains part of the accumulation.</td>
+</tr>
+<tr>
+<td>Make tails travel while old shots disappear</td>
+<td><strong>Moving trails</strong>, limited window and optional comet</td>
+<td>Only the recent window remains; no contribution survives after leaving it.</td>
+</tr>
+<tr>
+<td>Present moving stars, draw trails and leave time to view the result</td>
+<td><strong>Accumulative</strong>, intro without trails, growth duration and final hold</td>
+<td>One video runs through all three phases. You can combine it with comet.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The difference between a fixed tail and a moving window is what remains. In Accumulative, <strong>Minimum brightness (%)</strong> can retain faint signal from the entire accumulated path. In Moving trails, shots leaving the window disappear even when minimum brightness is above 0.</p>
+<h3 id="example-draw-trails-with-comet-fading">Example: draw trails with comet fading</h3>
+<p>This recipe shows trails growing with a prominent head while retaining a faint record of their path. The values are starting points; stellar brightness, clouds and spacing between photos affect the result.</p>
+<ol>
+<li>Import the sequence and review which photos are included. Prepare aircraft and satellite corrections if needed.</li>
+<li>In <strong>Timelapse → Sequence and animation</strong>, choose <strong>Accumulative</strong>, the desired range and <strong>Frame step: 1</strong>. Leave <strong>Intro without trails (s): 0</strong> so the whole range contributes to the trail.</li>
+<li>In <strong>Format and framing</strong>, choose <strong>25 FPS</strong> and <strong>1080p</strong> for the first trial. In <strong>Sequence and animation</strong>, set <strong>Growth: 12 s</strong> and <strong>Hold final result: 3 s</strong>.</li>
+<li>In <strong>Trails and reconstruction</strong>, open <strong>Sky mask…</strong>. Check the horizon and keep foreground outside the sky before enabling <strong>Comet fading</strong>.</li>
+<li>Choose <strong>Tail type: Proportional to trail</strong>, <strong>Tail length: 70 %</strong>, <strong>Fade curve: 2</strong> and <strong>Minimum brightness: 15 %</strong>. This highlights the head while retaining a faint record of older contributions.</li>
+<li>Click <strong>Preview</strong> or press <kbd>F5</kbd>. Use <strong>Start</strong>, <strong>25 %</strong>, <strong>50 %</strong>, <strong>75 %</strong> and <strong>End</strong> to inspect growth. Also play the full video to judge its pace and the final three seconds.</li>
+<li>For a more visible tail, increase its length, lower the fade curve value or raise minimum brightness. To concentrate light near the head, make the opposite changes. Change one control at a time and regenerate the preview.</li>
+<li>Restore the full range if you tested a short section, then export the <strong>MP4</strong>. You can also export an image sequence for assembly in another editor.</li>
+</ol>
+<p>With 600 selected photos and these settings, without an intro, growth produces 300 frames: each incorporates two photos. The hold adds 75, making the video <strong>15 seconds</strong> long. To produce growth without fading, turn comet off and retain the same timings.</p>
+<h3 id="add-an-introduction-without-trails">Add an introduction without trails</h3>
+<p>To begin with moving stars and then draw the arcs, add <strong>Intro without trails: 2 s</strong> to the recipe above. With 600 selected photos at 25 FPS, the intro shows the first 50; accumulation starts at photo 50 and continues through photo 600. Photos 1–49 appear in the intro but do not contribute to the final arc. Total duration is <strong>2 s intro + 12 s growth + 3 s hold = 17 s</strong>, or 425 frames.</p>
+<p>The intro cannot turn stars that are already elongated in the original photos into points. To start with point stars, the capture exposure must have retained that appearance. If there are too few photos for the requested intro, states repeat: increasing time does not add new stellar positions.</p>
+<p>To retain the whole selected range in the final trail, leave the intro at 0. The final hold freezes the completed stack; the head stops advancing and the tail does not continue fading during that hold.</p>
+<h3 id="choose-a-tail-and-understand-its-length">Choose a tail and understand its length</h3>
+<p><strong>Proportional to trail</strong> suits a tail that lengthens as the arcs are drawn. <strong>Tail length (%)</strong> refers to the stack available at that moment: a smaller percentage concentrates brightness into less of the path. A value of 100 % covers the whole current path but still applies fading. To remove temporal fading, turn comet off or set <strong>Minimum brightness (%)</strong> to 100.</p>
+<p><strong>Fixed length</strong> suits a stable temporal distance behind the head. <strong>Fixed tail (shots)</strong> counts selected photos, not video frames or seconds. For example, a 30-shot tail reaches minimum brightness at an age of 30 photos. If growth adds two photos per output, that age corresponds to 15 video steps. Changing duration changes how quickly the tail is traversed; it does not change the control's unit.</p>
+<p><strong>Fade curve</strong> controls how brightness falls within the tail: 1 is linear; above 1, light concentrates closer to the head; below 1, more brightness remains in the middle part. <strong>Minimum brightness (%)</strong> determines the signal retained at the old end of the tail. A value of 0 lets it disappear; a small value leaves a record of the path. In all cases, inspect the result on your own photos.</p>
+<h3 id="if-growth-does-not-look-as-expected">If growth does not look as expected</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>What I notice</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gaps between trail segments</td>
+<td>Keep <strong>Frame step</strong> at 1. Shortening <strong>Growth</strong> preserves accumulative contributions but does not fill pauses already present in the capture. Review gap-filling options if appropriate.</td>
+</tr>
+<tr>
+<td>A longer video moves in jumps or stays still for some steps</td>
+<td>More outputs were requested than available states, so states repeat. Reduce duration or use more photos; new motion is not interpolated.</td>
+</tr>
+<tr>
+<td>The tail disappears too soon</td>
+<td>Increase its length, lower <strong>Fade curve</strong> or raise <strong>Minimum brightness (%)</strong>. In Moving trails, also check the window size.</td>
+</tr>
+<tr>
+<td>The entire trail looks equally bright</td>
+<td>Check that comet is enabled and minimum brightness is below 100 %. Lower that minimum or increase the fade curve to highlight the head.</td>
+</tr>
+<tr>
+<td>The final arc starts later than expected</td>
+<td>Check <strong>Intro without trails (s)</strong>: accumulation starts at its final photo, not the first photo of the range.</td>
+</tr>
+<tr>
+<td>Percentage checkpoints do not show the intro or hold</td>
+<td>Those buttons inspect growth only. Use playback or the position control to browse every phase.</td>
+</tr>
+<tr>
+<td>Comet seems to affect foreground or the sky changes unexpectedly</td>
+<td>Review the sky mask and compare with comet off. Few shots, persistent clouds or changing light limit background estimation.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="set-the-pace-and-framing">Set the pace and framing</h3>
+<ol>
+<li>Use <strong>First frame</strong> and <strong>Last</strong> to choose the part of the sequence to show.</li>
+<li>Leave <strong>Frame step</strong> at 1 to start. This decides whether to use every photo or every Nth photo: a larger step shortens the film but can make motion jumpy.</li>
+<li>Choose <strong>FPS</strong>, the number of frames played each second.</li>
+<li>Choose resolution and, if needed, set a <strong>Fixed crop</strong>. This crop stays the same throughout the film.</li>
+<li>Enable <strong>Reverse order</strong> to play the night backward.</li>
+</ol>
+<p>With automatic growth and no intro or hold, 300 output frames at 25 FPS last 12 seconds and at 50 FPS last 6 seconds. Step 2 over 300 photos leaves 150 outputs and 6 seconds at 25 FPS, before other exclusions. Use the application's actual summary for the final count when setting a duration.</p>
+<p>Choose 1080p for a quick trial and 4K for more detail when sources allow. Original retains resolution for sequences intended for another editor. <strong>Fixed crop</strong> removes an edge or centers interest; inspect beginning, middle and end to ensure the subject stays within the rectangle. The crop remains fixed throughout the video.</p>
+<h3 id="result-comparison-2">Result comparison</h3>
+<p>To make the difference easy to see, this example uses 41 synthetic photos processed by the app with identical development. In your photographs, the result will also depend on the sky and how you captured it.</p>
+<figure class="app-shot"><a class="zoom-image" href="../manual-assets/result-timelapse.en.png" target="_blank" rel="noopener"><img src="../manual-assets/result-timelapse.en.png" alt="Output 41 in Normal, Accumulative and Moving trails with a 10-photo window. These stills show retained paths rather than animated playback." loading="lazy" width="640" height="1240"></a><figcaption>Output 41 in <strong>Normal</strong>, <strong>Accumulative</strong> and <strong>Moving trails</strong> with a 10-photo window. These stills show retained paths rather than animated playback.</figcaption></figure>
+<h3 id="range-format-and-framing">Range, format and framing</h3>
+<p>Choose any of the three modes under <strong>Sequence and animation</strong>.</p>
+<ul>
+<li><strong>First frame:</strong> where the range begins, counting from 1 among included photos.</li>
+<li><strong>Last:</strong> where it ends; enter 0 to use the rest of the sequence.</li>
+<li><strong>Frame step:</strong> spacing between photos used. At 1, all are used; at 2, every other photo is used.</li>
+<li><strong>Reverse order:</strong> plays the range backward.</li>
+</ul>
+<p>Endpoints reserved as cleanup references do not produce output frames. Duration is output count divided by FPS: 300 at 25 FPS lasts 12 seconds. Intro and hold timings add outputs; long growth can repeat states, but the app does not interpolate new stellar positions. Check the summary for the total duration.</p>
+<p>In <strong>Format and framing</strong>, choose 24, 25, 30, 50 or 60 FPS and an output resolution. <strong>1080p</strong> and <strong>4K</strong> set maximum heights of 1080 and 2160 pixels, preserving proportions without enlarging small images. For further work in another editor, <strong>Original · sequences</strong> retains native image resolution; this option is unavailable for MP4.</p>
+<p>To change composition, open <strong>Fixed crop…</strong>, drag the rectangle that will define the output, then apply or cancel the selection. The same crop is used throughout the video, without animated pan or zoom.</p>
+<p>Under <strong>Trails and reconstruction</strong>, adjust moving-window length, comet fading, mask, improved stacking and filling. <strong>Normal</strong> mode skips stacking and trail reconstruction. Temporal comet fading needs a sky mask to protect foreground.</p>
+<figure class="app-shot"><a class="zoom-image" href="../manual-assets/timelapse.en.jpg" target="_blank" rel="noopener" aria-label="Enlarge screenshot: Timelapse preview in Normal mode, with format, range and playback controls."><img src="../manual-assets/timelapse.en.jpg" alt="Timelapse preview in Normal mode, with format, range and playback controls." loading="lazy" decoding="async" width="1800" height="1175"><span class="zoom-label">Enlarge screenshot ↗</span></a><figcaption>Timelapse preview in Normal mode, with format, range and playback controls.</figcaption></figure><figure class="app-shot"><a class="zoom-image" href="../manual-assets/crop.en.jpg" target="_blank" rel="noopener" aria-label="Enlarge screenshot: Fixed rectangular crop selection. The orange area is the output region."><img src="../manual-assets/crop.en.jpg" alt="Fixed rectangular crop selection. The orange area is the output region." loading="lazy" decoding="async" width="1611" height="1175"><span class="zoom-label">Enlarge screenshot ↗</span></a><figcaption>Fixed rectangular crop selection. The orange area is the output region.</figcaption></figure></article><section class="related-topics" aria-labelledby="related-title"><h2 id="related-title">Continue exploring</h2><div class="topic-cards"><a class="topic-card" data-topic data-group="timelapse" href="../manual-pages/timelapse-exposure.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15c3-12 5 12 9 0s6-2 9-5M3 21h18"/><circle cx="7" cy="5" r="2"/></svg><strong>Exposure, deflicker and playback<span aria-hidden="true">→</span></strong><span>A timelapse may be too dark, or its brightness may jump between photos. Use Exposure for the first problem and Reduce flicker for the second. Start with an uncorrected…</span><small>Read topic →</small></a><a class="topic-card" data-topic data-group="reference" href="../manual-pages/export.en.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4M4 13v8h16v-8"/></svg><strong>Exporting images and videos<span aria-hidden="true">→</span></strong><span>With a Final image selected, Export saves that version and its development even if you have changed settings for the next stack. To obtain those changes, click Stack a…</span><small>Read topic →</small></a></div></section><nav class="article-pagination" aria-label="Continue reading"><a href="../manual-pages/light-pollution.en.html"><small>← Previous</small><strong>Light pollution</strong></a><a href="../manual-pages/timelapse-exposure.en.html"><small>Next →</small><strong>Exposure, deflicker and playback</strong></a></nav>
+<footer class="site-footer"><strong>StarTrail Studio</strong><span>Local processing. Your originals are preserved.</span><nav aria-label="Footer navigation"><a href="../USER_GUIDE.en.html">Home</a><a href="../START.en.html">Getting started</a><a href="../TRAILS.en.html">Trails</a><a href="../TIMELAPSE.en.html" aria-current="location">Timelapse</a><a href="../REFERENCE.en.html">Reference</a></nav></footer></div>
+</main>
+</div>
+<dialog class="contents-dialog" id="contents-dialog" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Contents</h2><button type="button" class="close-contents">Close ×</button></div><div class="sidebar-meta"><span>v0.1.0 · Available offline</span><button class="print-button" type="button">Print / PDF</button></div><div class="search-wrap"><label for="guide-search">Find a topic</label><input type="search" id="guide-search" placeholder="Masks, export…" aria-controls="contents" autocomplete="off"><p id="search-empty" class="empty" hidden role="status">No matching topics.</p></div><nav class="module-tabs" aria-label="Sections"><a href="../USER_GUIDE.en.html">Home</a><a href="../START.en.html">Getting started</a><a href="../TRAILS.en.html">Trails</a><a href="../TIMELAPSE.en.html" aria-current="location">Timelapse</a><a href="../REFERENCE.en.html">Reference</a></nav><nav class="contents" id="contents" aria-label="Documentation"><a class="nav-group" href="../START.en.html">Getting started</a><a data-chapter="chapter-01" href="../manual-pages/installation.en.html">Installation, updates and removal</a><a data-chapter="chapter-02" href="../manual-pages/first-stack.en.html">Your first stack</a><a data-chapter="chapter-03" href="../manual-pages/workspace.en.html">Workspace, language and theme</a><a data-chapter="chapter-04" href="../manual-pages/import.en.html">Importing and selecting photographs</a><a data-chapter="chapter-05" href="../manual-pages/viewer.en.html">Viewer and photographic information</a><a data-chapter="chapter-06" href="../manual-pages/develop.en.html">Basic development and RGB histogram</a><a data-chapter="chapter-07" href="../manual-pages/projects.en.html">Projects and recovery</a><a class="nav-group" href="../TRAILS.en.html">Trails</a><a data-chapter="chapter-08" href="../manual-pages/stacking.en.html">Stacking and alignment</a><a data-chapter="chapter-09" href="../manual-pages/comet.en.html">Comet mode and cumulative saving</a><a data-chapter="chapter-10" href="../manual-pages/trail-cleanup.en.html">Detecting and cleaning aircraft, satellites and other trails</a><a data-chapter="chapter-11" href="../manual-pages/star-removal.en.html">Remove stars and keep other trails</a><a data-chapter="chapter-12" href="../manual-pages/sky-mask.en.html">Sky mask, quality and reconstruction</a><a data-chapter="chapter-13" href="../manual-pages/light-pollution.en.html">Light pollution</a><a class="nav-group" href="../TIMELAPSE.en.html">Timelapse</a><a data-chapter="chapter-14" href="../manual-pages/timelapse-sequence.en.html" aria-current="page">Timelapse: selection, framing and animation</a><a data-chapter="chapter-15" href="../manual-pages/timelapse-exposure.en.html">Exposure, deflicker and playback</a><a class="nav-group" href="../REFERENCE.en.html">Reference</a><a data-chapter="chapter-16" href="../manual-pages/export.en.html">Exporting images and videos</a><a data-chapter="chapter-17" href="../manual-pages/windows-progress.en.html">Progress on the Windows taskbar</a><a data-chapter="chapter-18" href="../manual-pages/shortcuts.en.html">Keyboard shortcuts</a><a data-chapter="chapter-19" href="../manual-pages/troubleshooting.en.html">Troubleshooting and limits</a><a data-chapter="chapter-20" href="../manual-pages/workflows.en.html">Suggested workflows and glossary</a></nav></dialog>
+<dialog class="image-dialog" aria-label="Enlarged screenshot"><div class="dialog-head"><p></p><button class="close-image" type="button" autofocus>Close ×</button></div><div class="image-scroll" tabindex="0" role="region" aria-label="Enlarged screenshot"><img alt=""></div><div class="zoom-controls"><button type="button" data-zoom="fit">Fit</button><button type="button" data-zoom="actual">100%</button></div></dialog>
+</body></html>

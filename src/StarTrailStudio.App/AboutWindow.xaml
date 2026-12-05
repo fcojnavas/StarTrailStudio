@@ -1,0 +1,35 @@
+<Window x:Class="StarTrailStudio.App.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource {x:Type Window}}"
+        Title="{DynamicResource AboutTitle}" Icon="Resources/Icons/startrails.ico"
+        Width="570" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel Margin="28">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+            <Image Source="Resources/Icons/startrails-64.png" Width="64" Height="64" Margin="0,0,18,0" />
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="StarTrail Studio" FontSize="25" FontWeight="SemiBold" />
+                <TextBlock x:Name="VersionText" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,5,0,0" />
+            </StackPanel>
+        </StackPanel>
+        <TextBlock x:Name="DescriptionText" Text="{DynamicResource AboutDescription}" TextWrapping="Wrap" TextTrimming="None" FontSize="14" />
+        <TextBlock x:Name="AuthorText" FontWeight="SemiBold" Margin="0,18,0,8" />
+        <TextBlock x:Name="LicenseNoticeText" AutomationProperties.AutomationId="AboutLicenseNotice"
+                   Text="{DynamicResource AboutLicenseNotice}" TextWrapping="Wrap" />
+        <TextBlock Margin="0,8,0,24">
+            <Hyperlink Click="OpenLicense" AutomationProperties.AutomationId="AboutLicenseLink"
+                       Foreground="{DynamicResource IconAccentBrush}">
+                <Run Text="{DynamicResource AboutViewLicense}" />
+            </Hyperlink>
+        </TextBlock>
+        <TextBlock Text="{DynamicResource AboutLibraries}" FontWeight="SemiBold" Margin="0,0,0,8" />
+        <TextBlock x:Name="LibrariesText" AutomationProperties.AutomationId="AboutLibrariesText"
+                   TextWrapping="Wrap" Margin="0,0,0,8" />
+        <TextBlock Text="{DynamicResource AboutLibrariesLicense}" TextWrapping="Wrap"
+                   Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,24" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="{DynamicResource AboutClose}" AutomationProperties.AutomationId="AboutCloseButton" Click="CloseAbout" IsCancel="True" IsDefault="True" MinWidth="90" />
+        </StackPanel>
+    </StackPanel>
+</Window>

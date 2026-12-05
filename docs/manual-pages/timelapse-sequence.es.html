@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Un timelapse reproduce muchas fotos seguidas para mostrar en segundos lo que ocurri&#243; durante la noche. Puedes elegir c&#243;mo se ver&#225; el paso del tiempo:">
+<title>Timelapse: selección, encuadre y animación — StarTrail Studio</title>
+<link rel="icon" type="image/x-icon" href="../manual-assets/startrails.ico">
+<link rel="stylesheet" href="../manual-assets/guide.css?v=08231ffc3e4f">
+<script src="../manual-assets/guide.js?v=b0445aad82df" defer></script>
+</head>
+<body class="a guide" data-module="timelapse" data-chapter="chapter-14">
+<a class="skip" href="#manual">Saltar al contenido</a>
+<div class="shell">
+<header class="site-header topbar">
+<a class="brand" href="../GUIA_USUARIO.es.html"><img src="../manual-assets/startrails-64.png" width="37" height="37" alt="" aria-hidden="true"><span>StarTrail <strong>Studio</strong></span></a>
+<nav class="primary-nav" aria-label="Guía de usuario"><a class="guide-home-link" href="../GUIA_USUARIO.es.html">Guía de usuario</a><button class="menu-button open-contents" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contents-dialog">☰ Índice</button></nav>
+<nav class="languages" aria-label="Idioma"><a href="../manual-pages/timelapse-sequence.es.html" lang="es" aria-current="page">ES</a><a href="../manual-pages/timelapse-sequence.en.html" lang="en" data-other-language="../manual-pages/timelapse-sequence.en.html">EN</a></nav>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="manual" class="article-main">
+<header class="article-header"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="../GUIA_USUARIO.es.html">Guía de usuario</a><span aria-hidden="true">/</span><a href="../TIMELAPSE.es.html">Timelapse</a></nav><p class="eyebrow">GUÍA DE USUARIO · Timelapse</p><h1 id="page-title">Timelapse: selección, encuadre y animación</h1></header>
+<div class="body-content"><article class="chapter" id="chapter-14" aria-labelledby="page-title"><h3 id="elegir-como-se-veran-las-estrellas">Elegir cómo se verán las estrellas</h3>
+<p>Un <strong>timelapse</strong> reproduce muchas fotos seguidas para mostrar en segundos lo que ocurrió durante la noche. Puedes elegir cómo se verá el paso del tiempo:</p>
+<ul>
+<li><strong>Normal:</strong> cada foto sustituye a la anterior. Verás las estrellas moverse sobre el paisaje.</li>
+<li><strong>Acumulativo:</strong> cada fotograma conserva lo que se ha apilado hasta entonces. Los arcos se van dibujando.</li>
+<li><strong>Trazas móviles:</strong> solo conserva las últimas N tomas. Las cabezas avanzan y las partes antiguas desaparecen, como una cola que recorre el cielo.</li>
+</ul>
+<p>Para empezar, usa <strong>Normal</strong> a 25 FPS. Para una animación de dibujo, cambia a <strong>Acumulativo</strong> y revisa el principio y el final. Para colas que viajan por el cielo, usa <strong>Trazas móviles</strong> y empieza con una ventana de 30 tomas: una ventana más corta deja menos recorrido; una mayor conserva más historia. Si la ventana cubre toda la selección, las primeras etapas pueden parecerse al acumulativo.</p>
+<p>Cometa añade una atenuación temporal a los modos con trazas. No prolonga la ventana ni cambia las fotos de origen. Define la máscara para proteger el primer plano y compara sin cometa antes de usarlo. En <strong>Normal</strong>, las opciones de reconstrucción y apilado no forman arcos entre fotogramas.</p>
+<h3 id="controlar-el-crecimiento-y-el-cometa">Controlar el crecimiento y el cometa</h3>
+<p>En <strong>Secuencia y animación</strong>, <strong>Crecimiento (s; 0 = automático)</strong> permite elegir cuánto tarda en dibujarse el rastro. En Acumulativo, una duración corta agrupa las aportaciones de varias fotos en cada salida sin omitirlas; una larga repite estados, sin interpolar movimiento. Por ejemplo, 600 fotos en 12 segundos a 25 FPS producen 300 fotogramas. Deja <strong>Salto entre tomas</strong> en 1 para conservar todas las fotos.</p>
+<p>Si quieres presentar primero el cielo en movimiento, utiliza <strong>Inicio sin trazas (s)</strong>. Durante ese tramo se reproducen fotos individuales y, al terminar, el acumulativo empieza en la última de ellas; las anteriores no formarán parte del rastro final. Si la secuencia es corta, se repiten estados y se reserva una toma posterior para que pueda haber crecimiento. Con una sola foto no se genera un inicio animado.</p>
+<p>Al otro extremo del vídeo, <strong>Mantener resultado final (s)</strong> deja inmóvil el último apilado, incluido su cometa, para dar tiempo a contemplarlo. Tanto estos tiempos como el de crecimiento admiten 0–3600 segundos y se redondean a fotogramas completos. Usa 0 para prescindir del inicio o de la pausa. Estos controles se aplican a las animaciones de trazas: Normal los ignora y Trazas móviles admite duración y pausa, pero no inicio sin trazas.</p>
+<p>Para añadir cometa al acumulativo, define la máscara de cielo y activa <strong>Desvanecimiento cometa</strong> en <strong>Trazas y reconstrucción</strong>. Decide después cómo quieres que acompañe la cola al crecimiento: en <strong>Tipo de cola</strong>, <strong>Proporcional al recorrido</strong> se alarga con el apilado y expresa su longitud en porcentaje; <strong>Longitud fija</strong> se basa en la antigüedad de las tomas seleccionadas.</p>
+<p>Con esa forma elegida, afina el brillo mediante <strong>Desvanecimiento</strong> y <strong>Brillo mínimo (%)</strong>. El primero modifica la curva —1 es lineal y los valores mayores destacan la cabeza—; el segundo decide cuánto queda de la señal antigua, desde 0 para permitir que desaparezca hasta 100 para quitar la atenuación. En Trazas móviles, esa señal solo se conserva mientras la toma permanezca dentro de la ventana.</p>
+<p>Para atenuar las estrellas sin arrastrar todo el fondo, el cometa temporal estima primero ese fondo y aplica el desvanecimiento a la señal estelar. Así mantiene la cabeza a plena intensidad y conserva el método elegido para el terreno, aunque necesita más pasadas de cálculo. Con pocas tomas o nubes persistentes, revisa con cuidado la estimación. Los controles del cometa de Trails son independientes.</p>
+<p>Tras generar la previsualización, <strong>Inicio</strong>, <strong>25 %</strong>, <strong>50 %</strong>, <strong>75 %</strong> y <strong>Final</strong> permiten revisar puntos del crecimiento sin contar el inicio ni la pausa. Cambiar ajustes exige regenerar la vista. Los controles se guardan en el proyecto. La configuración inicial utiliza duración automática, sin inicio ni pausa.</p>
+<figure class="app-shot compact-shot"><a class="zoom-image" href="../manual-assets/animation-detail.es.jpg" target="_blank" rel="noopener"><img src="../manual-assets/animation-detail.es.jpg" alt="Detalle de Secuencia y animación en modo Acumulativo: intervalo, presentación, crecimiento y pausa final." loading="lazy" decoding="async" width="400" height="380"></a><figcaption>Detalle de Secuencia y animación en modo Acumulativo: intervalo, presentación, crecimiento y pausa final.</figcaption></figure>
+<h3 id="que-puedes-crear-con-estas-herramientas">Qué puedes crear con estas herramientas</h3>
+<p>Elige primero el resultado que quieres mostrar. Después ajusta el ritmo y el aspecto de la cola:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Quiero conseguir…</th>
+<th>Configuración de partida</th>
+<th>Qué veré</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mostrar cómo se dibujan los arcos de toda la noche</td>
+<td><strong>Acumulativo</strong>, cometa desactivado, inicio sin trazas en 0</td>
+<td>Cada salida añade recorrido y conserva las aportaciones anteriores sin desvanecimiento temporal.</td>
+</tr>
+<tr>
+<td>Dibujar los arcos con una cabeza brillante y una cola que crece</td>
+<td><strong>Acumulativo</strong>, cometa activado, cola <strong>Proporcional al recorrido</strong></td>
+<td>El rastro crece y su parte antigua queda más tenue. Un brillo mínimo mayor que 0 ayuda a mantener visible la historia.</td>
+</tr>
+<tr>
+<td>Seguir una cabeza con una cola de longitud estable</td>
+<td><strong>Acumulativo</strong>, cometa activado, <strong>Longitud fija</strong>, brillo mínimo en 0</td>
+<td>La señal antigua se atenúa según su antigüedad, aunque siga perteneciendo al acumulativo.</td>
+</tr>
+<tr>
+<td>Hacer que las colas viajen y desaparezcan las tomas antiguas</td>
+<td><strong>Trazas móviles</strong>, ventana limitada y cometa opcional</td>
+<td>Solo se conserva la ventana reciente; ninguna aportación permanece cuando sale de ella.</td>
+</tr>
+<tr>
+<td>Presentar estrellas en movimiento, dibujar las trazas y dejar ver el resultado</td>
+<td><strong>Acumulativo</strong>, inicio sin trazas, duración de crecimiento y pausa final</td>
+<td>Un único vídeo recorre las tres fases. Puedes combinarlo con cometa.</td>
+</tr>
+</tbody>
+</table></div>
+<p>La diferencia entre una cola fija y una ventana móvil está en qué se conserva. En Acumulativo, <strong>Brillo mínimo (%)</strong> puede dejar una señal tenue de todo el recorrido acumulado. En Trazas móviles, las fotos que salen de la ventana desaparecen incluso si ese brillo mínimo es mayor que 0.</p>
+<h3 id="ejemplo-dibujar-las-trazas-con-efecto-cometa">Ejemplo: dibujar las trazas con efecto cometa</h3>
+<p>Esta receta sirve para mostrar el crecimiento del rastro con una cabeza destacada y conservar una huella de su recorrido. Los valores son un punto de partida; el brillo de las estrellas, las nubes y la separación entre fotos cambian el resultado.</p>
+<ol>
+<li>Importa la secuencia y revisa qué fotos están incluidas. Prepara las correcciones de aviones y satélites si las necesitas.</li>
+<li>En <strong>Timelapse → Secuencia y animación</strong>, elige <strong>Acumulativo</strong>, el intervalo deseado y <strong>Salto entre tomas: 1</strong>. Deja <strong>Inicio sin trazas (s): 0</strong> para que todo el intervalo participe en el rastro.</li>
+<li>En <strong>Formato y encuadre</strong>, elige <strong>25 FPS</strong> y <strong>1080p</strong> para la primera prueba. En <strong>Secuencia y animación</strong>, fija <strong>Crecimiento: 12 s</strong> y <strong>Mantener resultado final: 3 s</strong>.</li>
+<li>En <strong>Trazas y reconstrucción</strong>, abre <strong>Máscara de cielo…</strong>. Comprueba el horizonte y deja el terreno fuera del cielo antes de activar <strong>Desvanecimiento cometa</strong>.</li>
+<li>Elige <strong>Tipo de cola: Proporcional al recorrido</strong>, <strong>Longitud cola: 70 %</strong>, <strong>Desvanecimiento: 2</strong> y <strong>Brillo mínimo: 15 %</strong>. Así la cabeza destaca y queda una huella tenue de las aportaciones antiguas.</li>
+<li>Pulsa <strong>Previsualizar</strong> o <kbd>F5</kbd>. Usa <strong>Inicio</strong>, <strong>25 %</strong>, <strong>50 %</strong>, <strong>75 %</strong> y <strong>Final</strong> para revisar el crecimiento. Reproduce también el vídeo completo para juzgar el ritmo y los tres segundos finales.</li>
+<li>Si quieres una cola más visible, aumenta su longitud, baja el valor de desvanecimiento o sube el brillo mínimo. Si quieres concentrar la luz cerca de la cabeza, haz los cambios contrarios. Cambia un control cada vez y regenera la vista.</li>
+<li>Recupera el intervalo completo si habías hecho una prueba corta y exporta el <strong>MP4</strong>. También puedes exportar una secuencia de imágenes para montarla en otro editor.</li>
+</ol>
+<p>Con 600 fotos seleccionadas y esos ajustes, dejando el inicio en 0, el crecimiento produce 300 fotogramas: cada uno incorpora dos fotos. La pausa añade 75, de modo que el vídeo dura <strong>15 segundos</strong>. Si después prefieres ver todo el recorrido sin atenuación temporal, desactiva cometa y conserva los mismos tiempos.</p>
+<h3 id="anadir-una-presentacion-de-estrellas-sin-trazas">Añadir una presentación de estrellas sin trazas</h3>
+<p>Para que el vídeo empiece mostrando el movimiento de las estrellas y después dibuje los arcos, añade <strong>Inicio sin trazas: 2 s</strong> a la receta anterior. Con 600 fotos seleccionadas a 25 FPS, el inicio muestra las primeras 50; el acumulativo comienza en la foto 50 y continúa hasta la 600. Las fotos 1–49 se ven en el inicio, pero no forman parte del arco final. La duración total es <strong>2 s de inicio + 12 s de crecimiento + 3 s de pausa = 17 s</strong>, es decir, 425 fotogramas.</p>
+<p>El inicio no convierte en puntuales unas estrellas que ya salgan alargadas en las fotos originales. Si quieres comenzar con puntos, la exposición de captura debe haber conservado ese aspecto. Si hay pocas fotos para el inicio solicitado, se repetirán estados: alargar el tiempo no añade nuevas posiciones de las estrellas.</p>
+<p>Para conservar en el rastro final todo el intervalo seleccionado, deja el inicio en 0. La pausa final mantiene inmóvil el último apilado; la cabeza no sigue avanzando y la cola no continúa apagándose durante esa pausa.</p>
+<h3 id="elegir-la-cola-y-entender-su-longitud">Elegir la cola y entender su longitud</h3>
+<p><strong>Proporcional al recorrido</strong> conviene cuando quieres que la cola se alargue a medida que se dibujan los arcos. <strong>Longitud cola (%)</strong> se refiere al apilado que existe en ese momento: un porcentaje menor concentra el brillo en menos recorrido. Un valor de 100 % abarca todo ese recorrido, pero sigue aplicando desvanecimiento. Para eliminar la atenuación temporal, desactiva cometa o lleva <strong>Brillo mínimo (%)</strong> a 100.</p>
+<p><strong>Longitud fija</strong> conviene cuando quieres conservar una distancia temporal estable detrás de la cabeza. <strong>Cola fija (tomas)</strong> cuenta fotos seleccionadas, no fotogramas de vídeo ni segundos. Por ejemplo, una cola de 30 tomas alcanza su brillo mínimo a 30 fotos de antigüedad. Si el crecimiento añade dos fotos por salida, esa antigüedad equivale a 15 pasos del vídeo. Cambiar la duración modifica lo rápido que se recorre la cola; no cambia la unidad de ese control.</p>
+<p><strong>Desvanecimiento</strong> regula cómo cae el brillo dentro de la cola: 1 es lineal; por encima de 1 la luz se concentra más cerca de la cabeza; por debajo de 1 se conserva más brillo en el tramo intermedio. <strong>Brillo mínimo (%)</strong> decide qué señal queda al fondo de la cola. Un valor de 0 permite que desaparezca; un valor pequeño deja una huella del recorrido. En todos los casos, revisa el resultado sobre tus fotos.</p>
+<h3 id="si-el-crecimiento-no-se-ve-como-esperabas">Si el crecimiento no se ve como esperabas</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Lo que observo</th>
+<th>Qué revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hay huecos entre tramos del rastro</td>
+<td>Deja <strong>Salto entre tomas</strong> en 1. Acortar <strong>Crecimiento</strong> conserva las aportaciones del acumulativo, pero no rellena pausas que ya existían en la captura. Revisa las opciones de relleno si procede.</td>
+</tr>
+<tr>
+<td>El vídeo se alarga, pero avanza a saltos o se queda quieto algunos pasos</td>
+<td>Has pedido más salidas que estados disponibles y se repiten. Reduce la duración o utiliza más fotos; no se interpola movimiento nuevo.</td>
+</tr>
+<tr>
+<td>La cola desaparece demasiado pronto</td>
+<td>Aumenta su longitud, baja <strong>Desvanecimiento</strong> o aumenta <strong>Brillo mínimo (%)</strong>. En Trazas móviles revisa también el tamaño de la ventana.</td>
+</tr>
+<tr>
+<td>Todo el rastro parece igual de brillante</td>
+<td>Comprueba que cometa esté activado y que el brillo mínimo no esté en 100 %. Baja ese mínimo o aumenta el desvanecimiento para destacar la cabeza.</td>
+</tr>
+<tr>
+<td>El arco final empieza más tarde de lo previsto</td>
+<td>Revisa <strong>Inicio sin trazas (s)</strong>: el acumulativo comienza en su última foto, no en la primera del intervalo.</td>
+</tr>
+<tr>
+<td>Los accesos porcentuales no muestran la presentación o la pausa</td>
+<td>Esos botones revisan solo el crecimiento. Usa reproducción o el control de posición para recorrer todas las fases.</td>
+</tr>
+<tr>
+<td>El terreno parece afectado por cometa o el cielo presenta cambios extraños</td>
+<td>Revisa la máscara de cielo y compara con cometa desactivado. Pocas tomas, nubes persistentes o cambios de luz limitan la estimación del fondo.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="preparar-el-ritmo-y-el-encuadre">Preparar el ritmo y el encuadre</h3>
+<ol>
+<li>Usa <strong>Primera toma</strong> y <strong>Última</strong> para elegir qué parte de la secuencia quieres mostrar.</li>
+<li>Deja <strong>Salto entre tomas</strong> en 1 para empezar. Este ajuste decide si se usa cada foto o una de cada N: un salto mayor acorta el vídeo, pero el movimiento puede dar tirones.</li>
+<li>Elige los <strong>FPS</strong>, es decir, cuántos fotogramas se reproducen por segundo.</li>
+<li>Selecciona la resolución y, si hace falta, prepara un <strong>Encuadre fijo</strong>. Es un recorte que se mantiene durante todo el vídeo.</li>
+<li>Activa <strong>Orden inverso</strong> si quieres reproducir la noche hacia atrás.</li>
+</ol>
+<p>Con crecimiento automático, sin inicio ni pausa, 300 salidas a 25 FPS duran 12 s y a 50 FPS duran 6 s. Si usas salto 2 sobre 300 tomas, quedan 150 salidas y 6 s a 25 FPS, antes de otros descartes. Usa el resumen real de la aplicación para conocer el número final cuando fijes una duración.</p>
+<p>Elige 1080p para una prueba rápida y 4K para más detalle si las fuentes lo permiten. Original conserva resolución para secuencias destinadas a otro editor. Recorte fijo sirve para retirar un borde o centrar el interés; revisa inicio, mitad y final para asegurarte de que el motivo no sale del rectángulo. El recorte permanece fijo durante el vídeo.</p>
+<h3 id="comparacion-de-resultados-2">Comparación de resultados</h3>
+<p>Para que se vea bien la diferencia, este ejemplo usa 41 tomas sintéticas, procesadas por la aplicación con el mismo revelado. En tus fotos, el resultado dependerá también del cielo y de la captura.</p>
+<figure class="app-shot"><a class="zoom-image" href="../manual-assets/result-timelapse.es.png" target="_blank" rel="noopener"><img src="../manual-assets/result-timelapse.es.png" alt="Salida 41 en Normal, Acumulativo y Trazas móviles con ventana de 10 tomas. Muestran el recorrido conservado; no son una reproducción animada." loading="lazy" width="640" height="1240"></a><figcaption>Salida 41 en <strong>Normal</strong>, <strong>Acumulativo</strong> y <strong>Trazas móviles</strong> con ventana de 10 tomas. Muestran el recorrido conservado; no son una reproducción animada.</figcaption></figure>
+<h3 id="rango-formato-y-encuadre">Rango, formato y encuadre</h3>
+<p>Los tres modos se eligen en <strong>Secuencia y animación</strong>.</p>
+<ul>
+<li><strong>Primera toma:</strong> posición donde empieza el rango, contando desde 1 entre las fotos incluidas.</li>
+<li><strong>Última:</strong> posición donde acaba; escribe 0 para llegar al final.</li>
+<li><strong>Salto entre tomas:</strong> separación entre fotos usadas. Con 1 se usan todas; con 2, una de cada dos.</li>
+<li><strong>Orden inverso:</strong> reproduce el rango de atrás hacia delante.</li>
+</ul>
+<p>Los extremos que hayas reservado como referencias de limpieza no generan fotogramas. La duración es el número de salidas dividido entre FPS: 300 a 25 FPS duran 12 segundos. Los tiempos de inicio y pausa añaden salidas; un crecimiento largo puede repetir estados, pero el programa no interpola posiciones estelares nuevas. Comprueba el resumen para conocer la duración total.</p>
+<p>En <strong>Formato y encuadre</strong> puedes elegir 24, 25, 30, 50 o 60 FPS y la resolución de salida. <strong>1080p</strong> y <strong>4K</strong> fijan alturas máximas de 1080 y 2160 píxeles: se mantiene la proporción y no se amplían las imágenes pequeñas. Si vas a continuar el trabajo en otro editor, <strong>Original · secuencias</strong> conserva la resolución nativa de las imágenes; esa opción no está disponible para MP4.</p>
+<p>Para cambiar la composición, abre <strong>Encuadre fijo…</strong>, arrastra el rectángulo que delimitará la salida y acepta o cancela la selección. El mismo recorte se mantiene durante todo el vídeo, sin paneo ni zoom animado.</p>
+<p>En <strong>Trazas y reconstrucción</strong>, ajusta la longitud de la ventana móvil, cometa, máscara, apilado mejorado y relleno. El modo normal no aplica apilado ni reconstrucción de trazas. El cometa temporal necesita una máscara de cielo para proteger el terreno.</p>
+<figure class="app-shot"><a class="zoom-image" href="../manual-assets/timelapse.es.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura: Previsualizaci&#243;n de Timelapse en modo Normal, con controles de formato, rango y reproducci&#243;n."><img src="../manual-assets/timelapse.es.jpg" alt="Previsualizaci&#243;n de Timelapse en modo Normal, con controles de formato, rango y reproducci&#243;n." loading="lazy" decoding="async" width="1800" height="1175"><span class="zoom-label">Ampliar captura ↗</span></a><figcaption>Previsualizaci&#243;n de Timelapse en modo Normal, con controles de formato, rango y reproducci&#243;n.</figcaption></figure><figure class="app-shot"><a class="zoom-image" href="../manual-assets/crop.es.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura: Selecci&#243;n rectangular de encuadre fijo. El &#225;rea naranja es la regi&#243;n de salida."><img src="../manual-assets/crop.es.jpg" alt="Selecci&#243;n rectangular de encuadre fijo. El &#225;rea naranja es la regi&#243;n de salida." loading="lazy" decoding="async" width="1611" height="1175"><span class="zoom-label">Ampliar captura ↗</span></a><figcaption>Selecci&#243;n rectangular de encuadre fijo. El &#225;rea naranja es la regi&#243;n de salida.</figcaption></figure></article><section class="related-topics" aria-labelledby="related-title"><h2 id="related-title">Para continuar</h2><div class="topic-cards"><a class="topic-card" data-topic data-group="timelapse" href="../manual-pages/timelapse-exposure.es.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15c3-12 5 12 9 0s6-2 9-5M3 21h18"/><circle cx="7" cy="5" r="2"/></svg><strong>Exposición, parpadeo y reproducción<span aria-hidden="true">→</span></strong><span>Un timelapse puede estar demasiado oscuro o puede dar saltos de brillo entre fotos. Para el primer caso tienes Exposici&#243;n; para el segundo, Reducir parpadeo. Empieza v…</span><small>Leer tema →</small></a><a class="topic-card" data-topic data-group="reference" href="../manual-pages/export.es.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4M4 13v8h16v-8"/></svg><strong>Exportación de imágenes y vídeos<span aria-hidden="true">→</span></strong><span>Si est&#225; seleccionada una Imagen final, Exportar guarda esa versi&#243;n y su revelado, aunque hayas cambiado las opciones para el pr&#243;ximo apilado. Para obtener esos cambios…</span><small>Leer tema →</small></a></div></section><nav class="article-pagination" aria-label="Continuar la lectura"><a href="../manual-pages/light-pollution.es.html"><small>← Anterior</small><strong>Contaminación lumínica</strong></a><a href="../manual-pages/timelapse-exposure.es.html"><small>Siguiente →</small><strong>Exposición, parpadeo y reproducción</strong></a></nav>
+<footer class="site-footer"><strong>StarTrail Studio</strong><span>Procesado local. Tus originales se conservan.</span><nav aria-label="Navegación final"><a href="../GUIA_USUARIO.es.html">Inicio</a><a href="../START.es.html">Primeros pasos</a><a href="../TRAILS.es.html">Trails</a><a href="../TIMELAPSE.es.html" aria-current="location">Timelapse</a><a href="../REFERENCE.es.html">Referencia</a></nav></footer></div>
+</main>
+</div>
+<dialog class="contents-dialog" id="contents-dialog" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Índice</h2><button type="button" class="close-contents">Cerrar ×</button></div><div class="sidebar-meta"><span>v0.1.0 · Disponible sin conexión</span><button class="print-button" type="button">Imprimir / PDF</button></div><div class="search-wrap"><label for="guide-search">Buscar un tema</label><input type="search" id="guide-search" placeholder="Máscaras, exportar…" aria-controls="contents" autocomplete="off"><p id="search-empty" class="empty" hidden role="status">No hay temas con ese nombre.</p></div><nav class="module-tabs" aria-label="Secciones"><a href="../GUIA_USUARIO.es.html">Inicio</a><a href="../START.es.html">Primeros pasos</a><a href="../TRAILS.es.html">Trails</a><a href="../TIMELAPSE.es.html" aria-current="location">Timelapse</a><a href="../REFERENCE.es.html">Referencia</a></nav><nav class="contents" id="contents" aria-label="Documentación"><a class="nav-group" href="../START.es.html">Primeros pasos</a><a data-chapter="chapter-01" href="../manual-pages/installation.es.html">Instalación, actualización y desinstalación</a><a data-chapter="chapter-02" href="../manual-pages/first-stack.es.html">Primer apilado en seis pasos</a><a data-chapter="chapter-03" href="../manual-pages/workspace.es.html">Pantalla, idioma y tema</a><a data-chapter="chapter-04" href="../manual-pages/import.es.html">Importar y seleccionar fotografías</a><a data-chapter="chapter-05" href="../manual-pages/viewer.es.html">Visor y datos fotográficos</a><a data-chapter="chapter-06" href="../manual-pages/develop.es.html">Revelado básico e histograma RGB</a><a data-chapter="chapter-07" href="../manual-pages/projects.es.html">Proyectos y recuperación</a><a class="nav-group" href="../TRAILS.es.html">Trails</a><a data-chapter="chapter-08" href="../manual-pages/stacking.es.html">Apilado y alineación</a><a data-chapter="chapter-09" href="../manual-pages/comet.es.html">Modo cometa y guardado acumulativo</a><a data-chapter="chapter-10" href="../manual-pages/trail-cleanup.es.html">Detectar y limpiar aviones, satélites y otras trazas</a><a data-chapter="chapter-11" href="../manual-pages/star-removal.es.html">Eliminar estrellas y conservar otras trazas</a><a data-chapter="chapter-12" href="../manual-pages/sky-mask.es.html">Máscara de cielo, calidad y reconstrucción</a><a data-chapter="chapter-13" href="../manual-pages/light-pollution.es.html">Contaminación lumínica</a><a class="nav-group" href="../TIMELAPSE.es.html">Timelapse</a><a data-chapter="chapter-14" href="../manual-pages/timelapse-sequence.es.html" aria-current="page">Timelapse: selección, encuadre y animación</a><a data-chapter="chapter-15" href="../manual-pages/timelapse-exposure.es.html">Exposición, parpadeo y reproducción</a><a class="nav-group" href="../REFERENCE.es.html">Referencia</a><a data-chapter="chapter-16" href="../manual-pages/export.es.html">Exportación de imágenes y vídeos</a><a data-chapter="chapter-17" href="../manual-pages/windows-progress.es.html">Progreso en la barra de tareas de Windows</a><a data-chapter="chapter-18" href="../manual-pages/shortcuts.es.html">Atajos</a><a data-chapter="chapter-19" href="../manual-pages/troubleshooting.es.html">Problemas habituales y límites</a><a data-chapter="chapter-20" href="../manual-pages/workflows.es.html">Flujos recomendados y conceptos</a></nav></dialog>
+<dialog class="image-dialog" aria-label="Captura ampliada"><div class="dialog-head"><p></p><button class="close-image" type="button" autofocus>Cerrar ×</button></div><div class="image-scroll" tabindex="0" role="region" aria-label="Captura ampliada"><img alt=""></div><div class="zoom-controls"><button type="button" data-zoom="fit">Ajustar</button><button type="button" data-zoom="actual">100%</button></div></dialog>
+</body></html>

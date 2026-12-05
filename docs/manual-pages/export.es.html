@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Si est&#225; seleccionada una Imagen final, Exportar guarda esa versi&#243;n y su revelado, aunque hayas cambiado las opciones para el pr&#243;ximo apilado. Para obtener esos cambios…">
+<title>Exportación de imágenes y vídeos — StarTrail Studio</title>
+<link rel="icon" type="image/x-icon" href="../manual-assets/startrails.ico">
+<link rel="stylesheet" href="../manual-assets/guide.css?v=08231ffc3e4f">
+<script src="../manual-assets/guide.js?v=b0445aad82df" defer></script>
+</head>
+<body class="a guide" data-module="reference" data-chapter="chapter-16">
+<a class="skip" href="#manual">Saltar al contenido</a>
+<div class="shell">
+<header class="site-header topbar">
+<a class="brand" href="../GUIA_USUARIO.es.html"><img src="../manual-assets/startrails-64.png" width="37" height="37" alt="" aria-hidden="true"><span>StarTrail <strong>Studio</strong></span></a>
+<nav class="primary-nav" aria-label="Guía de usuario"><a class="guide-home-link" href="../GUIA_USUARIO.es.html">Guía de usuario</a><button class="menu-button open-contents" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contents-dialog">☰ Índice</button></nav>
+<nav class="languages" aria-label="Idioma"><a href="../manual-pages/export.es.html" lang="es" aria-current="page">ES</a><a href="../manual-pages/export.en.html" lang="en" data-other-language="../manual-pages/export.en.html">EN</a></nav>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="manual" class="article-main">
+<header class="article-header"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="../GUIA_USUARIO.es.html">Guía de usuario</a><span aria-hidden="true">/</span><a href="../REFERENCE.es.html">Referencia</a></nav><p class="eyebrow">GUÍA DE USUARIO · Referencia</p><h1 id="page-title">Exportación de imágenes y vídeos</h1></header>
+<div class="body-content"><article class="chapter" id="chapter-16" aria-labelledby="page-title"><h3 id="jpg-png-tiff-o-video">¿JPG, PNG, TIFF o vídeo?</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Salida recomendada</th>
+<th>Qué conservar o revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compartir una fotografía</td>
+<td>JPG de calidad alta</td>
+<td>Revisa compresión en estrellas y gradientes oscuros.</td>
+</tr>
+<tr>
+<td>Imagen sin nueva pérdida por compresión</td>
+<td>PNG</td>
+<td>La salida sigue siendo de 8 bits por canal.</td>
+</tr>
+<tr>
+<td>Seguir revelando con más margen</td>
+<td>TIFF de 16 bits por canal</td>
+<td>Más tamaño; no recupera detalle ya saturado en origen.</td>
+</tr>
+<tr>
+<td>Ver o compartir un vídeo</td>
+<td>MP4, 1080p o 4K</td>
+<td>Reproduce el archivo final para revisar movimiento y duración.</td>
+</tr>
+<tr>
+<td>Montar o etalonar vídeo en otro editor</td>
+<td>Secuencia TIFF, Original si procede</td>
+<td>Espacio suficiente y FPS elegidos al montarla en el editor.</td>
+</tr>
+<tr>
+<td>Volver a modificar decisiones</td>
+<td>Proyecto .stproj y originales</td>
+<td>El archivo exportado no reemplaza al proyecto.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="que-se-va-a-exportar">Qué se va a exportar</h3>
+<p>Si está seleccionada una <strong>Imagen final</strong>, Exportar guarda esa versión y su revelado, aunque hayas cambiado las opciones para el próximo apilado. Para obtener esos cambios, pulsa <strong>Apilar</strong> y selecciona la nueva versión. Si no hay una versión seleccionada y se necesita un apilado, se calcula con la configuración actual; no confundas este caso con exportar una versión ya terminada.</p>
+<h3 id="revelar-y-exportar-una-sola-foto">Revelar y exportar una sola foto</h3>
+<p>No necesitas una secuencia para aprovechar el revelado:</p>
+<ol>
+<li>Deja una original incluida y selecciona su fila, en lugar de una <strong>Imagen final</strong> anterior.</li>
+<li>Ajusta <strong>Revelado</strong> y, si hace falta, <strong>Contaminación lumínica</strong>.</li>
+<li>En <strong>Trails</strong>, utiliza métodos que no necesiten foto de referencia para esta salida individual.</li>
+<li>Pulsa <strong>Exportar</strong> y elige el archivo.</li>
+</ol>
+<p>Se guarda a resolución original, con el revelado por zonas y la contaminación del módulo activo. No se crea una <strong>Imagen final</strong> ni hace falta apilar. Con una sola toma, <strong>Timelapse</strong> también exporta una imagen.</p>
+<p>Después de guardar, abre el archivo y mira el color y los detalles que más hayas trabajado. Si es un vídeo, reprodúcelo hasta el final y comprueba la duración. La exportación calcula la salida; no guarda una captura reducida del visor.</p>
+<h3 id="guardar-la-imagen-o-el-video">Guardar la imagen o el vídeo</h3>
+<p>En <strong>Trails</strong>, pulsa <strong>Exportar</strong> para elegir carpeta, nombre y formato. Si vas a compartir la foto, JPG suele ser una salida práctica; PNG evita pérdidas adicionales por compresión, y TIFF conserva 16 bits por canal para continuar el revelado.</p>
+<p>La diferencia importa porque todos los apilados de <strong>Trails</strong>, incluido <strong>Aclarar</strong> sin efectos, se calculan en RGB lineal de 32 bits en coma flotante. La previsualización y las salidas JPG/PNG usan 8 bits por canal, de modo que TIFF ofrece más margen para seguir editando. Al guardar, el programa impide sobrescribir los originales importados; ten en cuenta también que no se garantiza conservar todos sus metadatos EXIF.</p>
+<p>Para guardar una imagen:</p>
+<ol>
+<li>Selecciona <strong>Trails</strong> y pulsa <strong>Exportar</strong>. Si falta un resultado válido, se calcula con los ajustes actuales.</li>
+<li>Pulsa <strong>Examinar…</strong> para elegir la carpeta; escribe el <strong>Nombre</strong> y selecciona JPG, PNG o TIFF. El campo de carpeta se cambia con Examinar, no escribiendo directamente.</li>
+<li>En JPG, ajusta <strong>Calidad JPEG</strong> de 10 a 100, en pasos de 10; una calidad mayor suele producir un archivo más grande. PNG y TIFF no utilizan ese control. Comprueba <strong>Archivo resultante</strong> y pulsa <strong>Exportar</strong> para confirmar. Si la salida ya existe, se pide confirmar su sustitución.</li>
+</ol>
+<h3 id="guardar-un-video-o-una-secuencia">Guardar un vídeo o una secuencia</h3>
+<ul>
+<li><strong>MP4:</strong> un vídeo listo para reproducir, en H.264 y sin audio. Se codifica con Windows Media Foundation.</li>
+<li><strong>Secuencia:</strong> una carpeta de imágenes numeradas, una por fotograma. Sirve para montar el vídeo o trabajar el color en otro editor.</li>
+</ul>
+<p>Para exportar desde <strong>Timelapse</strong>:</p>
+<ol>
+<li>Comprueba el rango y los FPS.</li>
+<li>Para un vídeo, elige <strong>Exportar MP4…</strong> con 1080p o 4K. Sus dimensiones se ajustan a números pares.</li>
+<li>Para imágenes, elige <strong>Exportar secuencia…</strong>, selecciona PNG, JPG o TIFF y una carpeta. Se crea una subcarpeta propia. TIFF permite resolución original y 16 bits por canal.</li>
+</ol>
+<p>Si Windows no puede codificar el MP4, exporta una secuencia y móntala en otro editor.</p>
+<p>Cuando la previsualización te convenza, exporta para generar el archivo o la secuencia con los ajustes actuales. Si tienes que pulsar <strong>Cancelar</strong>, conservarás los fotogramas de secuencia ya terminados, pero se eliminará el archivo parcial. Así se evita presentar un MP4 incompleto como una exportación terminada.</p>
+<p>Al completar una exportación de <strong>Timelapse</strong> se guarda también un archivo <strong>.export.json</strong> junto al vídeo o a la carpeta de secuencia. Conserva el orden de las tomas, los ajustes y los datos de salida para revisar cómo se generó el resultado. No es otro vídeo ni incorpora los originales. Si aparece un problema, conserva ese archivo junto al proyecto y al registro de la aplicación.</p>
+<figure class="app-shot compact-shot"><a class="zoom-image" href="../manual-assets/export.es.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura: Exportaci&#243;n de fotograf&#237;a: carpeta, nombre, formato, calidad JPEG y ruta resultante."><img src="../manual-assets/export.es.jpg" alt="Exportaci&#243;n de fotograf&#237;a: carpeta, nombre, formato, calidad JPEG y ruta resultante." loading="lazy" decoding="async" width="686" height="600"><span class="zoom-label">Ampliar captura ↗</span></a><figcaption>Exportaci&#243;n de fotograf&#237;a: carpeta, nombre, formato, calidad JPEG y ruta resultante.</figcaption></figure></article><section class="related-topics" aria-labelledby="related-title"><h2 id="related-title">Para continuar</h2><div class="topic-cards"><a class="topic-card" data-topic data-group="start" href="../manual-pages/projects.es.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3h13l4 4v14H3V3h1ZM7 3v6h10V3M7 21v-8h10v8"/></svg><strong>Proyectos y recuperación<span aria-hidden="true">→</span></strong><span>El proyecto es el archivo de trabajo de StarTrail Studio. Guarda las decisiones que has tomado —fotos incluidas, limpieza, m&#225;scaras y ajustes— y las versiones terminad…</span><small>Leer tema →</small></a><a class="topic-card" data-topic data-group="reference" href="../manual-pages/troubleshooting.es.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/></svg><strong>Problemas habituales y límites<span aria-hidden="true">→</span></strong><span>Para buscar la causa, prueba con unas pocas fotos donde se vea el problema y cambia un ajuste cada vez. Conserva el proyecto y una versi&#243;n anterior que te sirva de com…</span><small>Leer tema →</small></a></div></section><nav class="article-pagination" aria-label="Continuar la lectura"><a href="../manual-pages/timelapse-exposure.es.html"><small>← Anterior</small><strong>Exposición, parpadeo y reproducción</strong></a><a href="../manual-pages/windows-progress.es.html"><small>Siguiente →</small><strong>Progreso en la barra de tareas de Windows</strong></a></nav>
+<footer class="site-footer"><strong>StarTrail Studio</strong><span>Procesado local. Tus originales se conservan.</span><nav aria-label="Navegación final"><a href="../GUIA_USUARIO.es.html">Inicio</a><a href="../START.es.html">Primeros pasos</a><a href="../TRAILS.es.html">Trails</a><a href="../TIMELAPSE.es.html">Timelapse</a><a href="../REFERENCE.es.html" aria-current="location">Referencia</a></nav></footer></div>
+</main>
+</div>
+<dialog class="contents-dialog" id="contents-dialog" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Índice</h2><button type="button" class="close-contents">Cerrar ×</button></div><div class="sidebar-meta"><span>v0.1.0 · Disponible sin conexión</span><button class="print-button" type="button">Imprimir / PDF</button></div><div class="search-wrap"><label for="guide-search">Buscar un tema</label><input type="search" id="guide-search" placeholder="Máscaras, exportar…" aria-controls="contents" autocomplete="off"><p id="search-empty" class="empty" hidden role="status">No hay temas con ese nombre.</p></div><nav class="module-tabs" aria-label="Secciones"><a href="../GUIA_USUARIO.es.html">Inicio</a><a href="../START.es.html">Primeros pasos</a><a href="../TRAILS.es.html">Trails</a><a href="../TIMELAPSE.es.html">Timelapse</a><a href="../REFERENCE.es.html" aria-current="location">Referencia</a></nav><nav class="contents" id="contents" aria-label="Documentación"><a class="nav-group" href="../START.es.html">Primeros pasos</a><a data-chapter="chapter-01" href="../manual-pages/installation.es.html">Instalación, actualización y desinstalación</a><a data-chapter="chapter-02" href="../manual-pages/first-stack.es.html">Primer apilado en seis pasos</a><a data-chapter="chapter-03" href="../manual-pages/workspace.es.html">Pantalla, idioma y tema</a><a data-chapter="chapter-04" href="../manual-pages/import.es.html">Importar y seleccionar fotografías</a><a data-chapter="chapter-05" href="../manual-pages/viewer.es.html">Visor y datos fotográficos</a><a data-chapter="chapter-06" href="../manual-pages/develop.es.html">Revelado básico e histograma RGB</a><a data-chapter="chapter-07" href="../manual-pages/projects.es.html">Proyectos y recuperación</a><a class="nav-group" href="../TRAILS.es.html">Trails</a><a data-chapter="chapter-08" href="../manual-pages/stacking.es.html">Apilado y alineación</a><a data-chapter="chapter-09" href="../manual-pages/comet.es.html">Modo cometa y guardado acumulativo</a><a data-chapter="chapter-10" href="../manual-pages/trail-cleanup.es.html">Detectar y limpiar aviones, satélites y otras trazas</a><a data-chapter="chapter-11" href="../manual-pages/star-removal.es.html">Eliminar estrellas y conservar otras trazas</a><a data-chapter="chapter-12" href="../manual-pages/sky-mask.es.html">Máscara de cielo, calidad y reconstrucción</a><a data-chapter="chapter-13" href="../manual-pages/light-pollution.es.html">Contaminación lumínica</a><a class="nav-group" href="../TIMELAPSE.es.html">Timelapse</a><a data-chapter="chapter-14" href="../manual-pages/timelapse-sequence.es.html">Timelapse: selección, encuadre y animación</a><a data-chapter="chapter-15" href="../manual-pages/timelapse-exposure.es.html">Exposición, parpadeo y reproducción</a><a class="nav-group" href="../REFERENCE.es.html">Referencia</a><a data-chapter="chapter-16" href="../manual-pages/export.es.html" aria-current="page">Exportación de imágenes y vídeos</a><a data-chapter="chapter-17" href="../manual-pages/windows-progress.es.html">Progreso en la barra de tareas de Windows</a><a data-chapter="chapter-18" href="../manual-pages/shortcuts.es.html">Atajos</a><a data-chapter="chapter-19" href="../manual-pages/troubleshooting.es.html">Problemas habituales y límites</a><a data-chapter="chapter-20" href="../manual-pages/workflows.es.html">Flujos recomendados y conceptos</a></nav></dialog>
+<dialog class="image-dialog" aria-label="Captura ampliada"><div class="dialog-head"><p></p><button class="close-image" type="button" autofocus>Cerrar ×</button></div><div class="image-scroll" tabindex="0" role="region" aria-label="Captura ampliada"><img alt=""></div><div class="zoom-controls"><button type="button" data-zoom="fit">Ajustar</button><button type="button" data-zoom="actual">100%</button></div></dialog>
+</body></html>

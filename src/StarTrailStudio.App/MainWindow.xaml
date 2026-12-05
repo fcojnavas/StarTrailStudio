@@ -1,0 +1,656 @@
+<Window x:Class="StarTrailStudio.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:StarTrailStudio.App.Controls"
+        xmlns:models="clr-namespace:StarTrailStudio.Core.Models;assembly=StarTrailStudio.Core"
+        Title="{Binding WindowTitle}"
+        Background="{DynamicResource PanelBackgroundBrush}"
+        Icon="Resources/Icons/startrails.ico"
+        Width="1440"
+        Height="900"
+        MinWidth="1060"
+        MinHeight="680">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="32" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo />
+    </Window.TaskbarItemInfo>
+    <Window.Resources>
+        <Style x:Key="CaptionButton" TargetType="Button">
+            <Setter Property="Width" Value="46" />
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource HoverBrush}" /></Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Background" Value="{DynamicResource HoverBrush}" /></Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ModuleButton" TargetType="Button">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="14,3" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" /></Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" /></Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Help" Executed="OnHelp" />
+        <CommandBinding Command="ApplicationCommands.Undo" CanExecute="OnCanUndo" Executed="OnUndo" />
+    </Window.CommandBindings>
+    <Window.InputBindings>
+        <KeyBinding Key="Z" Modifiers="Control" Command="ApplicationCommands.Undo" />
+        <KeyBinding Key="N" Modifiers="Control" Command="{Binding NewProjectCommand}" />
+        <KeyBinding Key="O" Modifiers="Control" Command="{Binding OpenProjectCommand}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveProjectCommand}" />
+        <KeyBinding Key="I" Modifiers="Control" Command="{Binding AddImagesCommand}" />
+        <KeyBinding Key="E" Modifiers="Control" Command="{Binding ExportCommand}" />
+        <KeyBinding Key="F1" Command="ApplicationCommands.Help" />
+        <KeyBinding Key="F5" Command="{Binding StackCommand}" />
+    </Window.InputBindings>
+    <Grid>
+        <Grid.Style>
+            <Style TargetType="Grid">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                        <Setter Property="Margin" Value="8" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Style>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" MinHeight="70" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="54" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{DynamicResource PanelBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="32" /><RowDefinition Height="Auto" MinHeight="38" /></Grid.RowDefinitions>
+                <Grid x:Name="TitleBar" AutomationProperties.AutomationId="TitleBar">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" MinWidth="100" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Image Source="Resources/Icons/startrails.ico" Width="16" Height="16" Margin="12,0,4,0" IsHitTestVisible="False" />
+                <Menu x:Name="MainMenu" Grid.Column="1" WindowChrome.IsHitTestVisibleInChrome="True" AutomationProperties.AutomationId="MainMenu" Background="{DynamicResource PanelBackgroundBrush}" Foreground="{DynamicResource PrimaryTextBrush}" FontSize="13" Padding="0" VerticalAlignment="Center">
+                    <MenuItem Header="{DynamicResource MenuFile}" AutomationProperties.AutomationId="FileMenu">
+                        <MenuItem Header="{DynamicResource NewProject}" Command="{Binding NewProjectCommand}" InputGestureText="Ctrl+N" />
+                        <MenuItem Header="{DynamicResource OpenProject}" Command="{Binding OpenProjectCommand}" InputGestureText="Ctrl+O" />
+                        <MenuItem Header="{DynamicResource SaveProject}" Command="{Binding SaveProjectCommand}" InputGestureText="Ctrl+S" />
+                        <Separator />
+                        <MenuItem Header="{DynamicResource AddImages}" Command="{Binding AddImagesCommand}" InputGestureText="Ctrl+I" />
+                        <MenuItem Header="{DynamicResource AddFolder}" Command="{Binding AddFolderCommand}" />
+                        <Separator />
+                        <MenuItem Header="{DynamicResource Export}" Command="{Binding ExportCommand}" InputGestureText="Ctrl+E" />
+                        <Separator />
+                        <MenuItem Header="{DynamicResource Exit}" Click="OnExit" IsEnabled="{Binding CanEdit}" AutomationProperties.AutomationId="ExitMenuItem" />
+                    </MenuItem>
+                    <MenuItem Header="{DynamicResource MenuEdit}" AutomationProperties.AutomationId="EditMenu">
+                        <MenuItem Header="{DynamicResource Undo}" Command="ApplicationCommands.Undo" InputGestureText="Ctrl+Z" AutomationProperties.AutomationId="UndoMenuItem" />
+                    </MenuItem>
+                    <MenuItem Header="{DynamicResource MenuProcess}" AutomationProperties.AutomationId="ProcessMenu">
+                        <MenuItem Header="Trails" IsEnabled="{Binding CanProcessTrails}" AutomationProperties.AutomationId="ProcessTrailsMenu">
+                            <MenuItem Header="{DynamicResource DetectTrails}" Command="{Binding DetectTrailsCommand}" AutomationProperties.AutomationId="ProcessDetectMenuItem" />
+                            <MenuItem Header="{DynamicResource Stack}" Command="{Binding StackCommand}" InputGestureText="F5" AutomationProperties.AutomationId="ProcessStackMenuItem" />
+                        </MenuItem>
+                        <Separator />
+                        <MenuItem Header="Timelapse" IsEnabled="{Binding CanProcessTimelapse}" AutomationProperties.AutomationId="ProcessTimelapseMenu">
+                            <MenuItem Header="{DynamicResource GeneratePreview}" Command="{Binding GenerateTimelapsePreviewCommand}" InputGestureText="F5" AutomationProperties.AutomationId="ProcessTimelapsePreviewMenuItem" />
+                            <Separator />
+                            <MenuItem Header="{DynamicResource ExportTimelapseMp4}" Command="{Binding ExportTimelapseMp4Command}" AutomationProperties.AutomationId="ProcessTimelapseMp4MenuItem" />
+                            <MenuItem Header="{DynamicResource ExportTimelapseSequence}" IsEnabled="{Binding CanGenerateVideo}" AutomationProperties.AutomationId="ProcessTimelapseSequenceMenu">
+                                <MenuItem Header="PNG…" Command="{Binding ExportTimelapsePngCommand}" AutomationProperties.AutomationId="ProcessTimelapsePngMenuItem" />
+                                <MenuItem Header="JPEG…" Command="{Binding ExportTimelapseJpegCommand}" AutomationProperties.AutomationId="ProcessTimelapseJpegMenuItem" />
+                                <MenuItem Header="TIFF…" Command="{Binding ExportTimelapseTiffCommand}" AutomationProperties.AutomationId="ProcessTimelapseTiffMenuItem" />
+                            </MenuItem>
+                        </MenuItem>
+                        <Separator />
+                        <MenuItem Header="{DynamicResource Cancel}" Command="{Binding CancelCommand}" AutomationProperties.AutomationId="ProcessCancelMenuItem" />
+                    </MenuItem>
+                    <MenuItem Header="{DynamicResource MenuView}" AutomationProperties.AutomationId="ViewMenu">
+                        <MenuItem Header="{DynamicResource MenuModule}" AutomationProperties.AutomationId="ModuleMenu">
+                            <MenuItem Header="Trails" Click="OnTrailsModule" AutomationProperties.AutomationId="TrailsMenuItem" />
+                            <MenuItem Header="Timelapse" Click="OnTimelapseModule" AutomationProperties.AutomationId="TimelapseMenuItem" />
+                        </MenuItem>
+                        <MenuItem Header="{DynamicResource MenuZoom}" AutomationProperties.AutomationId="ZoomMenu">
+                            <MenuItem.Style>
+                                <Style TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}">
+                                    <Setter Property="IsEnabled" Value="{Binding CanBrowse}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding PreviewImage}" Value="{x:Null}">
+                                            <Setter Property="IsEnabled" Value="False" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </MenuItem.Style>
+                            <MenuItem Header="{DynamicResource ZoomIn}" Click="OnZoomIn" AutomationProperties.AutomationId="ZoomInMenuItem" />
+                            <MenuItem Header="{DynamicResource ZoomOut}" Click="OnZoomOut" AutomationProperties.AutomationId="ZoomOutMenuItem" />
+                            <MenuItem Header="{DynamicResource ActualSize}" Click="OnActualSize" AutomationProperties.AutomationId="ActualSizeMenuItem" />
+                            <MenuItem Header="{DynamicResource FitToWindow}" Click="OnFitToWindow" AutomationProperties.AutomationId="FitMenuItem" />
+                        </MenuItem>
+                        <Separator />
+                        <MenuItem Header="{DynamicResource Theme}">
+                            <MenuItem Header="{DynamicResource SystemTheme}" Command="{Binding SystemThemeCommand}" />
+                            <MenuItem Header="{DynamicResource LightTheme}" Command="{Binding LightThemeCommand}" />
+                            <MenuItem Header="{DynamicResource DarkTheme}" Command="{Binding DarkThemeCommand}" />
+                        </MenuItem>
+                        <MenuItem Header="{DynamicResource Language}">
+                            <MenuItem Header="Español" Command="{Binding SpanishCommand}" />
+                            <MenuItem Header="English" Command="{Binding EnglishCommand}" />
+                        </MenuItem>
+                    </MenuItem>
+                    <MenuItem Header="{DynamicResource MenuHelp}" AutomationProperties.AutomationId="HelpMenu">
+                        <MenuItem Header="{DynamicResource AboutGuide}" Command="ApplicationCommands.Help" InputGestureText="F1" AutomationProperties.AutomationId="UserGuideMenuItem" />
+                        <Separator />
+                        <MenuItem x:Name="AboutMenuItem" Header="{DynamicResource AboutTitle}" Click="OnAbout" AutomationProperties.AutomationId="AboutMenuItem" />
+                    </MenuItem>
+                </Menu>
+                <TextBlock Grid.Column="2" Text="{Binding WindowTitle}" ToolTip="{Binding WindowTitle}" AutomationProperties.AutomationId="WindowTitleText"
+                           HorizontalAlignment="Stretch" TextAlignment="Center" VerticalAlignment="Center" Margin="16,0"
+                           TextTrimming="CharacterEllipsis" Foreground="{DynamicResource SecondaryTextBrush}" />
+                    <StackPanel Grid.Column="3" Orientation="Horizontal">
+                        <Button Content="&#xE921;" Style="{StaticResource CaptionButton}" Click="OnMinimize" ToolTip="{DynamicResource WindowMinimize}" AutomationProperties.Name="{DynamicResource WindowMinimize}" AutomationProperties.AutomationId="MinimizeWindowButton" />
+                        <Button Click="OnMaximizeRestore" AutomationProperties.AutomationId="MaximizeRestoreWindowButton">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+                                    <Setter Property="Content" Value="&#xE922;" />
+                                    <Setter Property="ToolTip" Value="{DynamicResource WindowMaximize}" />
+                                    <Setter Property="AutomationProperties.Name" Value="{DynamicResource WindowMaximize}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                                            <Setter Property="Content" Value="&#xE923;" />
+                                            <Setter Property="ToolTip" Value="{DynamicResource WindowRestore}" />
+                                            <Setter Property="AutomationProperties.Name" Value="{DynamicResource WindowRestore}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="&#xE8BB;" Click="OnExit" ToolTip="{DynamicResource WindowClose}" AutomationProperties.Name="{DynamicResource WindowClose}" AutomationProperties.AutomationId="CloseWindowButton">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#C42B1C" /><Setter Property="Foreground" Value="White" /></Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Row="1" Margin="12,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource MainToolbar}">
+                        <Button Content="&#xE8A5;" Command="{Binding NewProjectCommand}" Style="{StaticResource IconButton}" ToolTip="{DynamicResource NewProject}" AutomationProperties.Name="{DynamicResource NewProject}" />
+                        <Button Content="&#xE8E5;" Command="{Binding OpenProjectCommand}" Style="{StaticResource IconButton}" ToolTip="{DynamicResource OpenProject}" AutomationProperties.Name="{DynamicResource OpenProject}" />
+                        <Button Content="&#xE74E;" Command="{Binding SaveProjectCommand}" Style="{StaticResource IconButton}" ToolTip="{DynamicResource SaveProject}" AutomationProperties.Name="{DynamicResource SaveProject}" />
+                        <Border Width="1" Height="24" Background="{DynamicResource BorderBrush}" Margin="8,0,12,0" />
+                        <Button Content="&#xE91B;" Command="{Binding AddImagesCommand}" Style="{StaticResource IconButton}" ToolTip="{DynamicResource AddImages}" AutomationProperties.Name="{DynamicResource AddImages}" />
+                        <Button Content="&#xE8F4;" Command="{Binding AddFolderCommand}" Style="{StaticResource IconButton}" ToolTip="{DynamicResource AddFolder}" AutomationProperties.Name="{DynamicResource AddFolder}" />
+                        <Border Width="1" Height="24" Background="{DynamicResource BorderBrush}" Margin="8,0,12,0" />
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel.Style><Style TargetType="StackPanel">
+                                <Setter Property="IsEnabled" Value="{Binding CanBrowse}" />
+                                <Style.Triggers><DataTrigger Binding="{Binding PreviewImage}" Value="{x:Null}"><Setter Property="IsEnabled" Value="False" /></DataTrigger></Style.Triggers>
+                            </Style></StackPanel.Style>
+                            <Button x:Name="ZoomInButton" Content="&#xE8A3;" Click="OnZoomIn" Style="{StaticResource IconButton}" ToolTip="{DynamicResource ZoomIn}" AutomationProperties.Name="{DynamicResource ZoomIn}" />
+                            <Button x:Name="ZoomOutButton" Content="&#xE71F;" Click="OnZoomOut" Style="{StaticResource IconButton}" ToolTip="{DynamicResource ZoomOut}" AutomationProperties.Name="{DynamicResource ZoomOut}" />
+                            <Button x:Name="ActualSizeButton" Click="OnActualSize" Style="{StaticResource IconButton}" ContentTemplate="{x:Null}" ToolTip="{DynamicResource ActualSize}" AutomationProperties.Name="{DynamicResource ActualSize}">
+                                <Viewbox Width="16" Height="16">
+                                    <Canvas Width="20" Height="20">
+                                        <Path Data="M 6,1 L 1,1 1,6 M 14,1 L 19,1 19,6 M 1,14 L 1,19 6,19 M 19,14 L 19,19 14,19"
+                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                        <Path Data="M 5,8 L 7,6 7,14 M 13,8 L 15,6 15,14 M 10,8 L 10,9 M 10,11 L 10,12"
+                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                    </Canvas>
+                                </Viewbox>
+                            </Button>
+                            <Button x:Name="FitButton" Content="&#xE9A6;" Click="OnFitToWindow" Style="{StaticResource IconButton}" ToolTip="{DynamicResource FitToWindow}" AutomationProperties.Name="{DynamicResource FitToWindow}" />
+                        </StackPanel>
+                        <Border Width="1" Height="24" Background="{DynamicResource BorderBrush}" Margin="8,0,12,0" />
+                        <DockPanel Width="170" VerticalAlignment="Center">
+                            <TextBlock DockPanel.Dock="Left" Text="{DynamicResource ViewerBackgroundLabel}" Style="{StaticResource CompactSliderLabel}" Width="78" />
+                            <TextBox DockPanel.Dock="Right" Style="{StaticResource CompactSliderValue}" Text="{Binding Value, ElementName=ViewerBackgroundSlider, Mode=TwoWay, StringFormat=0, ValidatesOnExceptions=True}" AutomationProperties.Name="{DynamicResource ViewerBackgroundLabel}" />
+                            <Slider x:Name="ViewerBackgroundSlider" controls:SliderReset.DefaultValue="0" AutomationProperties.AutomationId="ViewerBackgroundSlider" Minimum="0" Maximum="255" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding ViewerBackgroundLevel}" VerticalAlignment="Center" Margin="0,0,5,0"
+                                    AutomationProperties.Name="{DynamicResource ViewerBackgroundLabel}" ToolTip="{DynamicResource ViewerBackgroundHelp}" />
+                        </DockPanel>
+                    </StackPanel>
+                    <Grid x:Name="SelectionToolbarHost" Grid.Column="1" Margin="8,0,8,0" AutomationProperties.AutomationId="SelectionToolbarHost" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button x:Name="TrailsModuleButton" Content="Trails" Click="OnTrailsModule">
+                            <Button.Style><Style TargetType="Button" BasedOn="{StaticResource ModuleButton}">
+                                <Style.Triggers><DataTrigger Binding="{Binding IsTimelapse}" Value="False">
+                                    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" /><Setter Property="FontWeight" Value="SemiBold" />
+                                </DataTrigger></Style.Triggers>
+                            </Style></Button.Style>
+                        </Button>
+                        <Border Width="1" Height="18" Background="{DynamicResource BorderBrush}" VerticalAlignment="Center" />
+                        <Button x:Name="TimelapseModuleButton" Content="Timelapse" Click="OnTimelapseModule">
+                            <Button.Style><Style TargetType="Button" BasedOn="{StaticResource ModuleButton}">
+                                <Style.Triggers><DataTrigger Binding="{Binding IsTimelapse}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" /><Setter Property="FontWeight" Value="SemiBold" />
+                                </DataTrigger></Style.Triggers>
+                            </Style></Button.Style>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="310" MinWidth="240" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="*" MinWidth="400" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="330" MinWidth="280" />
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="FrameDropTarget" Grid.Column="0" Background="{DynamicResource PanelBackgroundBrush}" Padding="12" AllowDrop="True" PreviewDrop="OnDrop" PreviewDragOver="OnDragOver">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Margin="4,2,4,12">
+                        <Grid.RowDefinitions><RowDefinition /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                        <TextBlock Text="{DynamicResource FrameList}" FontSize="15" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Frames.Count}" HorizontalAlignment="Right" Foreground="{DynamicResource SecondaryTextBrush}" />
+                        <TextBlock Grid.Row="1" Text="{Binding DimensionsSummary}" FontSize="11" Margin="0,6,0,0" Foreground="{DynamicResource SecondaryTextBrush}" />
+                        <TextBlock Grid.Row="2" Text="{DynamicResource MixedDimensionsHelp}" TextWrapping="Wrap" FontSize="11" Margin="0,6,0,0" Foreground="#E89C45">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers><DataTrigger Binding="{Binding HasMixedIncludedDimensions}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                    <ListBox x:Name="FrameList"
+                             Grid.Row="1"
+                             Grid.IsSharedSizeScope="True"
+                             AutomationProperties.AutomationId="FrameList"
+                             ItemsSource="{Binding DisplayFrames}"
+                             IsEnabled="{Binding CanBrowse}"
+                             SelectionMode="Extended"
+                             SelectionChanged="OnFrameSelectionChanged">
+                        <ListBox.Template>
+                            <!-- Keep the themed background when browsing is disabled during processing. -->
+                            <ControlTemplate TargetType="ListBox">
+                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                    <ScrollViewer Focusable="False" Padding="{TemplateBinding Padding}">
+                                        <ItemsPresenter />
+                                    </ScrollViewer>
+                                </Border>
+                            </ControlTemplate>
+                        </ListBox.Template>
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                                <Setter Property="AutomationProperties.Name" Value="{Binding FileName}" />
+                                <EventSetter Event="PreviewMouseRightButtonDown" Handler="OnFrameRightButtonDown" />
+                                <EventSetter Event="ContextMenuOpening" Handler="OnFrameContextMenuOpening" />
+                                <Setter Property="ContextMenu">
+                                    <Setter.Value>
+                                        <ContextMenu Style="{DynamicResource {x:Type ContextMenu}}">
+                                            <MenuItem Header="{DynamicResource RemoveFromStack}">
+                                                <MenuItem.Style>
+                                                    <Style TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}">
+                                                        <EventSetter Event="Click" Handler="OnRemoveFromStack" />
+                                                    </Style>
+                                                </MenuItem.Style>
+                                            </MenuItem>
+                                        </ContextMenu>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="8,7">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="26" />
+                                        <ColumnDefinition Width="Auto" MinWidth="24" SharedSizeGroup="FrameNumber" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox IsChecked="{Binding IsIncluded}" IsEnabled="{Binding DataContext.CanEdit, RelativeSource={RelativeSource AncestorType=Window}}" VerticalAlignment="Center">
+                                        <CheckBox.Style><Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}"><Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsFinalImage}" Value="True"><Setter Property="Visibility" Value="Hidden" /></DataTrigger>
+                                        </Style.Triggers></Style></CheckBox.Style>
+                                    </CheckBox>
+                                    <TextBlock Grid.Column="1" Text="{Binding FrameNumber}" AutomationProperties.AutomationId="FrameNumber" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0">
+                                        <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsFinalImage}" Value="True"><Setter Property="Visibility" Value="Hidden" /></DataTrigger>
+                                        </Style.Triggers></Style></TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock Grid.Column="2" Text="{Binding FileName}" FontSize="12" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="3" ToolTip="{Binding TrailBreakdown}" Margin="8,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding TrailCountLabel}" FontSize="11" Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Right" />
+                                        <ItemsControl ItemsSource="{Binding TrailTypeBadges}" HorizontalAlignment="Right">
+                                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate><DataTemplate>
+                                                <TextBlock Text="{Binding Label}" Foreground="{Binding Color}" FontFamily="Segoe UI Symbol" FontSize="10" Margin="4,0,0,0" />
+                                            </DataTemplate></ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10" IsHitTestVisible="False">
+                        <StackPanel.Style><Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers><DataTrigger Binding="{Binding Frames.Count}" Value="0"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers>
+                        </Style></StackPanel.Style>
+                        <TextBlock Text="&#xE91B;" FontFamily="Segoe MDL2 Assets" FontSize="28" Foreground="{DynamicResource IconAccentBrush}" HorizontalAlignment="Center" Margin="0,0,0,12" />
+                        <TextBlock Text="{DynamicResource DropTitle}" TextWrapping="Wrap" TextAlignment="Center" FontWeight="SemiBold" />
+                        <TextBlock Text="{DynamicResource DropSubtitle}" TextWrapping="Wrap" TextAlignment="Center" FontSize="11" Margin="0,8,0,0" Foreground="{DynamicResource SecondaryTextBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="{DynamicResource BorderBrush}" />
+
+            <Border Grid.Column="2" Background="{DynamicResource ViewerBackgroundBrush}">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                    <Border Grid.Row="1" Background="{DynamicResource PanelBackgroundBrush}" Padding="10,4"
+                            AutomationProperties.AutomationId="PhotoInformationBar">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding PhotoExifSummary}" FontSize="11" AutomationProperties.AutomationId="PhotoExifSummary"
+                                   Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" />
+                        <TextBlock Grid.Column="1" Text="{Binding ElementName=PhotoViewport, Path=ZoomPercentage, StringFormat={}{0:0.#} %}"
+                                   FontSize="11" Margin="12,0,0,0" Foreground="{DynamicResource SecondaryTextBrush}">
+                            <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers>
+                                <DataTrigger Binding="{Binding PreviewImage}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                            </Style.Triggers></Style></TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                    </Border>
+                    <controls:ImageViewport x:Name="PhotoViewport" Source="{Binding PreviewImage}"
+                                            ClippingMode="{Binding HistogramClipping}"
+                                            NativePixelWidth="{Binding PreviewPixelWidth}"
+                                            IsActualSize="{Binding IsActualSize}" IsEnabled="{Binding CanBrowse}"
+                                            AutomationProperties.Name="{DynamicResource ImageViewer}">
+                        <controls:ImageViewport.Style>
+                            <Style TargetType="controls:ImageViewport">
+                                <Setter Property="Background" Value="{Binding ViewerBackground}" />
+                            </Style>
+                        </controls:ImageViewport.Style>
+                    </controls:ImageViewport>
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding PreviewImage}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <Viewbox Width="160" Height="160" Opacity="0.65" AutomationProperties.Name="{DynamicResource AppTitle}">
+                            <Canvas Width="256" Height="256">
+                                <Canvas.Resources><SolidColorBrush x:Key="EmptyViewerIconBrush" Color="#647080" /></Canvas.Resources>
+                                <Path Data="M 199,56 A 91,91 0 1,0 205,190" Stroke="{StaticResource EmptyViewerIconBrush}" StrokeThickness="14" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                <Path Data="M 173,80 A 58,58 0 1,0 178,173" Stroke="{StaticResource EmptyViewerIconBrush}" StrokeThickness="12" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                <Path Data="M 145,106 A 25,25 0 1,0 150,150" Stroke="{StaticResource EmptyViewerIconBrush}" StrokeThickness="10" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                <Path Data="M 200,34 L 208,53 L 229,61 L 208,69 L 200,90 L 192,69 L 172,61 L 192,53 Z" Fill="{StaticResource EmptyViewerIconBrush}" />
+                            </Canvas>
+                        </Viewbox>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <GridSplitter Grid.Column="3" Width="5" HorizontalAlignment="Stretch" Background="{DynamicResource BorderBrush}" />
+
+            <Border x:Name="TrailsOptionsPanel" Grid.Column="4" Style="{StaticResource OptionsPanel}" Padding="0">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Bottom" Margin="12,8,12,8" AutomationProperties.AutomationId="TrailsActions">
+                        <StackPanel.Resources>
+                            <Style x:Key="TrailsActionButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Setter Property="MinHeight" Value="34" />
+                                <Setter Property="Padding" Value="5,5" />
+                                <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+                            </Style>
+                        </StackPanel.Resources>
+                        <Border Height="1" Margin="0,4,0,8" Background="{DynamicResource BorderBrush}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                            <Button Command="{Binding StackCommand}" Style="{StaticResource PrimaryButton}" MinHeight="34" Padding="5,5" Margin="0,0,3,0"
+                                    ToolTip="{DynamicResource Stack}" AutomationProperties.Name="{DynamicResource Stack}" AutomationProperties.AutomationId="TrailsStack">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="M2,3 L22,3 22,18 2,18 Z M9,7 L15,10.5 9,14 Z M8,22 L16,22 M12,18 L12,22" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.6" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                    <TextBlock Text="{DynamicResource Stack}" Margin="4,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button Grid.Column="1" Command="{Binding ExportCommand}" Style="{StaticResource TrailsActionButton}" Margin="3,0"
+                                    ToolTip="{DynamicResource Export}" AutomationProperties.Name="{DynamicResource Export}" AutomationProperties.AutomationId="TrailsExport">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="M3,3 L18,3 22,7 22,22 3,22 Z M7,3 L7,10 17,10 17,3 M7,22 L7,15 18,15 18,22" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.6" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                    <TextBlock Text="{DynamicResource Export}" Margin="4,0,0,0" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        <Button Grid.Column="2" Command="{Binding CancelCommand}" Style="{StaticResource TrailsActionButton}" Margin="3,0,0,0"
+                                ToolTip="{DynamicResource Cancel}" AutomationProperties.Name="{DynamicResource Cancel}" AutomationProperties.AutomationId="TrailsCancel">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="M5,5 L19,19 M19,5 L5,19" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.6" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                <TextBlock Text="{DynamicResource Cancel}" Margin="4,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        </Grid>
+                    </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+
+
+                        <controls:StudioControls Video="False">
+                            <controls:StudioControls.StackingOptions>
+                        <Expander Tag="stack" Header="{DynamicResource StackSettings}" IsExpanded="True" Style="{StaticResource ToolSection}">
+                            <StackPanel Margin="14,10,14,14">
+                        <DockPanel Margin="0,0,0,12" ToolTip="{DynamicResource StackMaskHelp}">
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource StackEditMask}" Command="{Binding EditStackingMaskCommand}" Margin="8,0,0,0" AutomationProperties.AutomationId="StackingMaskButton" />
+                            <TextBlock Text="{Binding RegionMaskStatus}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" AutomationProperties.AutomationId="StackingMaskStatus" />
+                        </DockPanel>
+                        <TextBlock Text="{DynamicResource SkyStacking}" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <ComboBox SelectedValue="{Binding SkyMethod}" SelectedValuePath="Tag" Style="{StaticResource CandidateComboBox}" IsEnabled="{Binding CanEdit}" Margin="0,0,0,7"
+                                  ToolTip="{DynamicResource StackSkyHelp}" AutomationProperties.Name="{DynamicResource SkyStacking}" AutomationProperties.AutomationId="SkyStackingMethod">
+                            <ComboBoxItem Content="{DynamicResource GroundLighten}" Tag="{x:Static models:GroundStackingMethod.Lighten}" ToolTip="{DynamicResource LightenHelp}" />
+                            <ComboBoxItem Content="{DynamicResource GroundRejectionMean}" Tag="{x:Static models:GroundStackingMethod.RejectionMean}" ToolTip="{DynamicResource StackMeanHelp}" />
+                            <ComboBoxItem Content="{DynamicResource GroundDarken}" Tag="{x:Static models:GroundStackingMethod.Darken}" ToolTip="{DynamicResource StackDarkenHelp}" />
+                            <ComboBoxItem Content="{DynamicResource StackSingleFrame}" Tag="{x:Static models:GroundStackingMethod.SingleFrame}" ToolTip="{DynamicResource StackReferenceHelp}" />
+                        </ComboBox>
+                        <CheckBox Content="{DynamicResource StackImprovedSky}" IsChecked="{Binding ImprovedSkyStacking}" IsEnabled="{Binding CanUseSkyTrailEffects}" Margin="0,0,0,12"
+                                  ToolTip="{DynamicResource StackImprovedHelp}" ToolTipService.ShowOnDisabled="True" AutomationProperties.AutomationId="ImprovedSkyStacking" />
+                        <CheckBox Content="{DynamicResource FillGaps}" IsChecked="{Binding FillGaps}" IsEnabled="{Binding CanUseSkyTrailEffects}" Margin="0,0,0,12" ToolTip="{DynamicResource FillGapsHelp}" ToolTipService.ShowOnDisabled="True" />
+                        <TextBlock Text="{DynamicResource GroundStacking}" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <ComboBox SelectedValue="{Binding GroundMethod}" SelectedValuePath="Tag" Style="{StaticResource CandidateComboBox}" IsEnabled="{Binding CanEdit}" Margin="0,0,0,7"
+                                  ToolTip="{DynamicResource GroundStackingHelp}" AutomationProperties.Name="{DynamicResource GroundStacking}" AutomationProperties.AutomationId="GroundStackingMethod">
+                            <ComboBoxItem Content="{DynamicResource GroundLighten}" Tag="{x:Static models:GroundStackingMethod.Lighten}" ToolTip="{DynamicResource LightenHelp}" />
+                            <ComboBoxItem Content="{DynamicResource GroundRejectionMean}" Tag="{x:Static models:GroundStackingMethod.RejectionMean}" ToolTip="{DynamicResource StackMeanHelp}" />
+                            <ComboBoxItem Content="{DynamicResource GroundDarken}" Tag="{x:Static models:GroundStackingMethod.Darken}" ToolTip="{DynamicResource StackDarkenHelp}" />
+                            <ComboBoxItem Content="{DynamicResource StackSingleFrame}" Tag="{x:Static models:GroundStackingMethod.SingleFrame}" ToolTip="{DynamicResource StackReferenceHelp}" />
+                        </ComboBox>
+                        <StackPanel Margin="0,3,0,10" ToolTip="{DynamicResource StackReferenceHelp}" AutomationProperties.AutomationId="StackingReference">
+                            <StackPanel.Style><Style TargetType="StackPanel"><Setter Property="Visibility" Value="Collapsed" /><Style.Triggers><DataTrigger Binding="{Binding UsesReferenceFrame}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers></Style></StackPanel.Style>
+                            <TextBlock Text="{DynamicResource StackReferenceTitle}" Foreground="{DynamicResource SecondaryTextBrush}" />
+                            <TextBlock Text="{Binding ReferenceFrameName}" TextTrimming="CharacterEllipsis" ToolTip="{Binding ReferenceFramePath}" AutomationProperties.AutomationId="StackingReferenceName" />
+                        </StackPanel>
+                        <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Margin="0,8,0,8" Padding="0,10,0,0">
+                            <TextBlock Text="{DynamicResource StackGeneralOptions}" FontWeight="SemiBold" />
+                        </Border>
+                        <CheckBox Content="{DynamicResource AlignFrames}" IsChecked="{Binding AlignFrames}" IsEnabled="{Binding CanEdit}" Margin="0,7" ToolTip="{DynamicResource AlignFramesHelp}" />
+                        <StackPanel IsEnabled="{Binding AlignFrames}" Margin="20,0,0,0"><CheckBox Content="{DynamicResource CropCommon}" IsChecked="{Binding CropToCommonArea}" IsEnabled="{Binding CanEdit}" Margin="0,7" ToolTip="{DynamicResource CropCommonHelp}" /></StackPanel>
+                        <CheckBox Content="{DynamicResource ReverseOrder}" IsChecked="{Binding ReverseOrder}" IsEnabled="{Binding CanEdit}" Margin="0,7" ToolTip="{DynamicResource ReverseOrderHelp}" />
+                        <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Margin="0,10,0,0" Padding="0,12,0,0">
+                            <StackPanel IsEnabled="{Binding CanEdit}">
+                                <TextBlock Text="{DynamicResource CumulativeTitle}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <CheckBox Content="{DynamicResource CumulativeEnabled}" IsChecked="{Binding CumulativeEnabled}" ToolTip="{DynamicResource CumulativeHelp}" Margin="0,5" />
+                                <StackPanel IsEnabled="{Binding CumulativeEnabled}">
+                                    <TextBlock Text="{DynamicResource ExportFolder}" Margin="0,7,0,4" />
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right" Content="&#xE8E5;" Style="{StaticResource IconButton}" Command="{Binding SelectCumulativeFolderCommand}" ToolTip="{DynamicResource ExportFolder}" AutomationProperties.Name="{DynamicResource ExportFolder}" Margin="6,0,0,0" />
+                                        <TextBox Text="{Binding CumulativeDirectory, UpdateSourceTrigger=PropertyChanged}" ToolTip="{Binding CumulativeDirectory}" VerticalContentAlignment="Center"
+                                                 Background="{DynamicResource ControlBackgroundBrush}" Foreground="{DynamicResource PrimaryTextBrush}"
+                                                 BorderBrush="{DynamicResource BorderBrush}" CaretBrush="{DynamicResource PrimaryTextBrush}" Padding="6,3" MinHeight="28" />
+                                    </DockPanel>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="85" /></Grid.ColumnDefinitions>
+                                        <TextBlock Text="{DynamicResource CumulativeFormat}" VerticalAlignment="Center" />
+                                        <ComboBox Grid.Column="1" Style="{StaticResource CandidateComboBox}" ItemsSource="{Binding CumulativeFormats}" SelectedItem="{Binding CumulativeFormat}" MinHeight="28" AutomationProperties.Name="{DynamicResource CumulativeFormat}" />
+                                    </Grid>
+                                    <DockPanel Margin="0,2">
+                                        <TextBlock DockPanel.Dock="Left" Text="{DynamicResource CumulativeEvery}" Style="{StaticResource CompactSliderLabel}" />
+                                        <TextBox DockPanel.Dock="Right" Style="{StaticResource CompactSliderValue}" Text="{Binding Value, ElementName=CumulativeEverySlider, Mode=TwoWay, StringFormat=0, ValidatesOnExceptions=True}" AutomationProperties.Name="{DynamicResource CumulativeEvery}" />
+                                        <Slider x:Name="CumulativeEverySlider" controls:SliderReset.DefaultValue="1" AutomationProperties.AutomationId="CumulativeEverySlider" Minimum="1" Maximum="100" Value="{Binding CumulativeEvery}" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="{DynamicResource CumulativeEvery}" VerticalAlignment="Center" Margin="0,0,5,0" />
+                                    </DockPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                            </StackPanel>
+                        </Expander>
+                            </controls:StudioControls.StackingOptions>
+                        </controls:StudioControls>
+                        <Expander Tag="comet" Header="{DynamicResource CometMode}" IsExpanded="True" Style="{StaticResource ToolSection}">
+                            <StackPanel Margin="14,10,14,14" IsEnabled="{Binding CanEdit}">
+                                <CheckBox Content="{DynamicResource EnableComet}" IsEnabled="{Binding CanUseSkyTrailEffects}" ToolTip="{DynamicResource CometApplyHelp}" IsChecked="{Binding CometEnabled}" Margin="0,5" />
+                                <StackPanel IsEnabled="{Binding CanUseSkyTrailEffects}"><StackPanel IsEnabled="{Binding CometEnabled}">
+                                    <CheckBox Content="{DynamicResource CometBothEnds}" ToolTip="{DynamicResource CometShapeHelp}" IsChecked="{Binding CometBothEnds}" Margin="0,8" />
+                                    <DockPanel Margin="0,2" ToolTip="{DynamicResource CometLengthHelp}">
+                                        <TextBlock DockPanel.Dock="Left" Text="{DynamicResource CometLength}" Style="{StaticResource CompactSliderLabel}" ToolTip="{DynamicResource CometLengthHelp}" ToolTipService.ShowOnDisabled="True" AutomationProperties.AutomationId="CometLengthLabel" AutomationProperties.HelpText="{DynamicResource CometLengthHelp}" />
+                                        <TextBox DockPanel.Dock="Right" Style="{StaticResource CompactSliderValue}" Text="{Binding Value, ElementName=CometLengthSlider, Mode=TwoWay, StringFormat=0, ValidatesOnExceptions=True}" AutomationProperties.Name="{DynamicResource CometLength}" ToolTip="{DynamicResource CometLengthHelp}" ToolTipService.ShowOnDisabled="True" AutomationProperties.AutomationId="CometLengthValue" AutomationProperties.HelpText="{DynamicResource CometLengthHelp}" />
+                                        <Slider x:Name="CometLengthSlider" controls:SliderReset.DefaultValue="70" ToolTip="{DynamicResource CometLengthHelp}" ToolTipService.ShowOnDisabled="True" AutomationProperties.HelpText="{DynamicResource CometLengthHelp}" AutomationProperties.AutomationId="CometLengthSlider" Minimum="1" Maximum="100" Value="{Binding CometLength}" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" Margin="0,0,5,0" AutomationProperties.Name="{DynamicResource CometLength}" />
+                                    </DockPanel>
+                                </StackPanel></StackPanel>
+                            </StackPanel>
+                        </Expander>
+                        <Expander Tag="cleaning" Header="{DynamicResource TrailCleaning}" IsExpanded="True" Style="{StaticResource ToolSection}">
+                            <StackPanel IsEnabled="{Binding CanEdit}" Margin="14,10,14,14">
+                                <Button Content="{DynamicResource DetectTrails}" ToolTip="{DynamicResource TrailHelp}" Command="{Binding DetectTrailsCommand}" Margin="0,0,0,8" />
+                                <CheckBox AutomationProperties.AutomationId="ApplyTrailCorrection" Content="{DynamicResource RemoveTrails}" ToolTip="{DynamicResource AutomaticTrailAnalysisHelp}" IsChecked="{Binding RemoveNonStellarTrails}" Margin="0,5" />
+                                <CheckBox IsChecked="{Binding UseEndpointsAsReferences}" IsEnabled="{Binding CanUseEndpointsAsReferences}" Margin="0,5"
+                                          ToolTip="{DynamicResource EndpointReferencesHelp}" ToolTipService.ShowOnDisabled="True" AutomationProperties.Name="{DynamicResource EndpointReferences}">
+                                    <TextBlock Text="{DynamicResource EndpointReferences}" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,1" Padding="0,12" Margin="0,12,0,10">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,6" LastChildFill="True">
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
+                                                <Button Content="☑" FontFamily="Segoe UI Symbol" FontSize="16" Padding="3" Style="{StaticResource IconButton}" Command="{Binding SelectAllTrailsCommand}" ToolTip="{DynamicResource SelectAllTrailsHelp}" AutomationProperties.Name="{DynamicResource SelectAllTrails}" />
+                                                <Button Content="☐" FontFamily="Segoe UI Symbol" FontSize="16" Padding="3" Style="{StaticResource IconButton}" Margin="0" Command="{Binding SelectNoTrailsCommand}" ToolTip="{DynamicResource SelectNoTrailsHelp}" AutomationProperties.Name="{DynamicResource SelectNoTrails}" />
+                                            </StackPanel>
+                                            <TextBlock Text="{DynamicResource TrailSelection}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                        </DockPanel>
+                                        <UniformGrid Columns="2" ToolTip="{DynamicResource TrailTypesHelp}">
+                                    <controls:SelectionCheckBox Style="{StaticResource {x:Type CheckBox}}" IsChecked="{Binding AircraftSelection}" Margin="0,7,8,7" AutomationProperties.Name="{DynamicResource KindAircraft}">
+                                        <StackPanel Orientation="Horizontal"><TextBlock Text="✈ " Foreground="#FF9955" /><TextBlock Text="{DynamicResource KindAircraft}" /></StackPanel>
+                                    </controls:SelectionCheckBox>
+                                    <controls:SelectionCheckBox Style="{StaticResource {x:Type CheckBox}}" IsChecked="{Binding SatelliteSelection}" Margin="0,7,8,7" AutomationProperties.Name="{DynamicResource KindSatellite}">
+                                        <StackPanel Orientation="Horizontal"><TextBlock Text="🛰&#xFE0E; " FontFamily="Segoe UI Symbol" Foreground="#40CFFF" /><TextBlock Text="{DynamicResource KindSatellite}" /></StackPanel>
+                                    </controls:SelectionCheckBox>
+                                    <controls:SelectionCheckBox Style="{StaticResource {x:Type CheckBox}}" IsChecked="{Binding AsteroidSelection}" Margin="0,7,8,7" AutomationProperties.Name="{DynamicResource KindAsteroid}">
+                                        <StackPanel Orientation="Horizontal"><TextBlock Text="☄ " Foreground="#DA85FF" /><TextBlock Text="{DynamicResource KindAsteroid}" /></StackPanel>
+                                    </controls:SelectionCheckBox>
+                                    <controls:SelectionCheckBox Style="{StaticResource {x:Type CheckBox}}" IsChecked="{Binding UnknownSelection}" Margin="0,7,8,7" AutomationProperties.Name="{DynamicResource KindUnknown}">
+                                        <StackPanel Orientation="Horizontal"><TextBlock Text="? " Foreground="#FFE066" /><TextBlock Text="{DynamicResource KindUnknown}" /></StackPanel>
+                                    </controls:SelectionCheckBox>
+                                    <controls:SelectionCheckBox Style="{StaticResource {x:Type CheckBox}}" IsChecked="{Binding StarSelection}" Margin="0,7,8,7" AutomationProperties.AutomationId="StarSelection" AutomationProperties.Name="{DynamicResource KindStar}" ToolTip="{DynamicResource StarsHelp}">
+                                        <StackPanel Orientation="Horizontal"><TextBlock Text="★ " Foreground="#80E6A0" /><TextBlock Text="{DynamicResource KindStar}" /></StackPanel>
+                                    </controls:SelectionCheckBox>
+                                        </UniformGrid>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock Text="{DynamicResource TrailPreviewSection}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                <CheckBox Content="{DynamicResource ShowTrailMask}" IsChecked="{Binding ShowTrailMask}" Margin="0,5" />
+                                <CheckBox Content="{DynamicResource CorrectedPreview}" IsEnabled="{Binding CanShowCorrectedPreview}" ToolTip="{DynamicResource CorrectedPreviewHelp}" ToolTipService.ShowOnDisabled="True" IsChecked="{Binding ShowCorrectedPreview}" Margin="0,5" />
+                                <TextBlock Text="{DynamicResource FrameCandidates}" TextWrapping="Wrap" FontSize="11" Margin="0,10,0,6" />
+                                <ItemsControl ItemsSource="{Binding SelectedTrails}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                                <CheckBox Content="{Binding Label}" IsChecked="{Binding IsEnabled}" ToolTip="{Binding Details}" ToolTipService.ShowOnDisabled="True" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                                <ComboBox ItemsSource="{Binding KindOptions}" SelectedValue="{Binding Kind, Mode=TwoWay}"
+                                                          SelectedValuePath="Kind" Grid.Column="1" Style="{StaticResource CandidateComboBox}"
+                                                          MinHeight="28" FontSize="12"
+                                                          AutomationProperties.Name="{DynamicResource TrailClassification}" ToolTip="{DynamicResource TrailTypesHelp}">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate><TextBlock Text="{Binding Name}" /></DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Expander>
+
+
+                    </StackPanel>
+                </ScrollViewer>
+                </DockPanel>
+            </Border>
+        <Border Grid.Column="2" Grid.ColumnSpan="3" Background="{DynamicResource PanelBackgroundBrush}">
+            <Border.Style><Style TargetType="Border"><Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers><DataTrigger Binding="{Binding IsTimelapse}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers>
+            </Style></Border.Style>
+            <controls:StudioControls Video="True" OptionsWidth="{Binding ActualWidth, ElementName=TrailsOptionsPanel}" />
+        </Border>
+        </Grid>
+        <Border Grid.Row="2" Background="{DynamicResource PanelBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="4" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <ProgressBar x:Name="OperationProgress" AutomationProperties.AutomationId="OperationProgress" Value="{Binding ProgressValue, Mode=OneWay}" IsIndeterminate="{Binding IsProgressIndeterminate}" Maximum="100" />
+                <Grid Grid.Row="1" Margin="14,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <TextBox AutomationProperties.AutomationId="OperationStatus" IsReadOnly="True" Text="{Binding StatusText, Mode=OneWay}" ToolTip="{Binding StatusText}" BorderThickness="0" Background="Transparent" Padding="0" VerticalAlignment="Center" VerticalContentAlignment="Center" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,12,0" />
+                    <StackPanel x:Name="OperationActions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsBusy}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock AutomationProperties.AutomationId="OperationElapsed" Text="{Binding OperationElapsedText}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <Button AutomationProperties.AutomationId="OperationCancel" Content="{DynamicResource Cancel}" Command="{Binding CancelCommand}" Padding="10,4" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
+
+
+

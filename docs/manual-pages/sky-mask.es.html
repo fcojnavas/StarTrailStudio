@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="En este bloque encontrar&#225;s tres ayudas para mejorar el cielo. Conviene elegir seg&#250;n lo que veas en tu foto:">
+<title>Máscara de cielo, calidad y reconstrucción — StarTrail Studio</title>
+<link rel="icon" type="image/x-icon" href="../manual-assets/startrails.ico">
+<link rel="stylesheet" href="../manual-assets/guide.css?v=08231ffc3e4f">
+<script src="../manual-assets/guide.js?v=b0445aad82df" defer></script>
+</head>
+<body class="a guide" data-module="trails" data-chapter="chapter-12">
+<a class="skip" href="#manual">Saltar al contenido</a>
+<div class="shell">
+<header class="site-header topbar">
+<a class="brand" href="../GUIA_USUARIO.es.html"><img src="../manual-assets/startrails-64.png" width="37" height="37" alt="" aria-hidden="true"><span>StarTrail <strong>Studio</strong></span></a>
+<nav class="primary-nav" aria-label="Guía de usuario"><a class="guide-home-link" href="../GUIA_USUARIO.es.html">Guía de usuario</a><button class="menu-button open-contents" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contents-dialog">☰ Índice</button></nav>
+<nav class="languages" aria-label="Idioma"><a href="../manual-pages/sky-mask.es.html" lang="es" aria-current="page">ES</a><a href="../manual-pages/sky-mask.en.html" lang="en" data-other-language="../manual-pages/sky-mask.en.html">EN</a></nav>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="manual" class="article-main">
+<header class="article-header"><nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="../GUIA_USUARIO.es.html">Guía de usuario</a><span aria-hidden="true">/</span><a href="../TRAILS.es.html">Trails</a></nav><p class="eyebrow">GUÍA DE USUARIO · Trails</p><h1 id="page-title">Máscara de cielo, calidad y reconstrucción</h1></header>
+<div class="body-content"><article class="chapter" id="chapter-12" aria-labelledby="page-title"><h3 id="ruido-fondo-irregular-o-huecos">¿Ruido, fondo irregular o huecos?</h3>
+<p>En este bloque encontrarás tres ayudas para mejorar el cielo. Conviene elegir según lo que veas en tu foto:</p>
+<ul>
+<li><strong>Reducción de ruido del cielo</strong> combina tomas vecinas alineando las estrellas. Busca reducir el grano sin borrar su señal.</li>
+<li><strong>Mejorar fondo y señal estelar</strong> calcula un fondo estadístico y lo combina con la señal de las estrellas. Puede ayudar cuando <strong>Aclarar</strong> acumula un fondo ruidoso.</li>
+<li><strong>Relleno de trazas</strong> intenta unir los huecos entre observaciones. Úsalo si ves interrupciones en los arcos.</li>
+</ul>
+<p>Prueba una cada vez antes de combinarlas.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Problema visible</th>
+<th>Herramienta y punto de partida</th>
+<th>Qué comparar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grano en el cielo</td>
+<td>Reducción de ruido: 2 vecinas por lado, 60 %</td>
+<td>Fondo, estrellas débiles y ausencia de duplicaciones.</td>
+</tr>
+<tr>
+<td>Fondo irregular y ruido acumulado con <strong>Aclarar</strong></td>
+<td><strong>Mejorar fondo y señal estelar</strong></td>
+<td>Separación de señal estelar y textura del fondo.</td>
+</tr>
+<tr>
+<td>Pequeñas interrupciones regulares</td>
+<td>Relleno conservador</td>
+<td>Que una las trazas sin engrosarlas ni unir estrellas diferentes.</td>
+</tr>
+<tr>
+<td>Intervalos que necesitan estimar movimiento</td>
+<td>Avanzado experimental</td>
+<td>Reconstrucción localizada y concordancia con recorridos observados.</td>
+</tr>
+<tr>
+<td>Terreno afectado por un efecto de cielo</td>
+<td>Máscara de apilado</td>
+<td>Que el paisaje quede fuera, incluidos árboles y edificios.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ajustar-ruido-sin-perder-detalle">Ajustar ruido sin perder detalle</h3>
+<p>Más vecinas aportan más observaciones, pero también exigen que el movimiento y la señal se puedan alinear. Con nubes o estrellas alargadas, aumentar el radio puede empeorar la consistencia o no aportar mejora porque se descartan alineaciones dudosas. Empieza por dos y sube solo después de comparar. <strong>Intensidad</strong> baja conserva más de la toma original; alta da más peso al promedio alineado.</p>
+<p>Compara al 100 % usando el mismo revelado en ambas versiones. Si elevas exposición o claridad solo en una, también harás visible más ruido y la comparación perderá utilidad. Revisa primero cielo limpio, después estrellas débiles y finalmente ramas contra el horizonte.</p>
+<h3 id="rellenar-huecos-entre-tomas">Rellenar huecos entre tomas</h3>
+<p>Elige Conservador para intentar unir huecos pequeños antes de recurrir al modo experimental. <strong>Hueco máximo (s)</strong> limita el intervalo temporal que se intenta reconstruir; no representa píxeles ni promete rellenar cualquier pausa de esa duración. <strong>Cadencia sin EXIF (s)</strong> aporta la separación temporal de las tomas cuando faltan datos: usa la cadencia real entre capturas, no un número elegido para forzar más relleno.</p>
+<p>Si el intervalómetro hizo una toma cada 30 s, usa 30 s como cadencia de respaldo cuando no haya datos temporales. Si hubo una pausa larga, conserva esa realidad y revisa si debe quedar un hueco. La reconstrucción estima lo que ocurrió entre observaciones; no prueba que una estrella o un objeto siguieran una trayectoria concreta durante la pausa.</p>
+<p>Para ver qué ha añadido el relleno:</p>
+<ol>
+<li>Apila con el método elegido.</li>
+<li>Alterna <strong>Ver antes del relleno</strong> y <strong>Ver resultado</strong> sobre la misma zona.</li>
+<li>Activa <strong>Mostrar reconstrucción</strong> para localizar lo añadido.</li>
+<li>Comprueba que sigue la dirección y el color de la traza. Si ves puentes entre estrellas distintas, reduce <strong>Hueco máximo</strong>, prueba Conservador o desactiva el relleno y apila otra versión.</li>
+</ol>
+<h3 id="que-mascara-esta-usando-cada-herramienta">Qué máscara está usando cada herramienta</h3>
+<p>La máscara de apilado separa cielo y suelo y protege el terreno de los efectos de cielo. Las máscaras de <strong>Revelado</strong> deciden dónde se ajusta cada foto; las de contaminación deciden dónde se estima y resta el fondo. Una propuesta puede reutilizarse como punto de partida, pero aceptar una máscara de apilado no actualiza automáticamente todas las selecciones por foto.</p>
+<p>Una <strong>máscara</strong> delimita la zona donde actúa una herramienta. En el editor puedes retocarla con:</p>
+<ul>
+<li><strong>Polígono:</strong> marca una región amplia mediante vértices.</li>
+<li><strong>Pincel añadir:</strong> recupera cielo que ha quedado fuera de la selección.</li>
+<li><strong>Pincel borrar:</strong> saca de la selección rocas, ramas o edificios.</li>
+<li><strong>Radio:</strong> cambia el tamaño del pincel.</li>
+<li><strong>Suavizado:</strong> mezcla el borde de la zona seleccionada con su entorno para disimular la unión.</li>
+<li><strong>Deshacer:</strong> retira el último trazo o vértice.</li>
+<li><strong>Invertir:</strong> intercambia la zona seleccionada y la protegida.</li>
+<li><strong>Vaciar:</strong> borra la selección para empezar otra vez.</li>
+</ul>
+<p>Pulsa <strong>Aceptar</strong> para guardar el cambio o descarta la edición para recuperar la máscara anterior.</p>
+<h3 id="herramientas-de-cielo-y-edicion-de-la-mascara">Herramientas de cielo y edición de la máscara</h3>
+<p><strong>Trails</strong> organiza estas herramientas en cuatro bloques plegables: <strong>Apilado</strong>, <strong>Reducción de ruido del cielo</strong>, <strong>Contaminación lumínica</strong> y <strong>Relleno de trazas</strong>. Pasa el ratón por los controles para consultar su ayuda contextual. El estado abierto o cerrado de los bloques se conserva al cambiar de idioma.</p>
+<p>La <strong>Reducción de ruido del cielo</strong> de <strong>Trails</strong> está pensada para secuencias de cámara fija, sin montura de seguimiento. Para probarla, revisa la máscara y activa <strong>Alinear estrellas para reducir ruido</strong>. El promedio se calcula alineando las tomas vecinas, pero cada foto recupera su posición estelar antes de formar las trazas.</p>
+<p>Con <strong>Tomas vecinas por lado</strong> puedes elegir de 1 a 4, es decir, hasta 3–9 tomas contando la central; el valor inicial es 2. <strong>Intensidad (%)</strong>, inicialmente en 60, decide cuánto pesa ese promedio frente a la toma original. Aumentar las vecinas también aumenta el trabajo de cálculo, y no siempre mejora la imagen: las alineaciones dudosas se omiten, especialmente si hay nubes, pocas estrellas o exposiciones que ya las muestran muy alargadas.</p>
+<p>La función empieza desactivada y su configuración se guarda en el proyecto. Se aplica a <strong>Trails</strong>, no a <strong>Timelapse</strong>.</p>
+<p>Para preparar la máscara de apilado:</p>
+<ol>
+<li>Pulsa <strong>Apilado → Editar máscara…</strong>. La edición se abre en el visor principal sobre la primera toma de referencia: el cielo aparece en azul.</li>
+<li>Mira la propuesta. Se usa la máscara de apilado guardada; si no hay, se copia la de <strong>Revelado</strong> de esa foto, con sus retoques y suavizado. Si tampoco existe, se detecta el cielo.</li>
+<li>Retoca el horizonte con los pinceles. En ramas y hojas, borra la vegetación y añade solo los huecos de cielo.</li>
+<li>Ajusta <strong>Suavizado</strong> y mira el borde al 100 %. Un valor alto puede invadir el terreno.</li>
+<li>Pulsa <strong>Aceptar</strong> para guardar la máscara común del apilado, o descarta para volver a la anterior. Las máscaras por foto no se modifican.</li>
+</ol>
+<p>Si el problema está en el fondo acumulado, prueba <strong>Mejorar fondo y señal estelar</strong>: estima un fondo estadístico y conserva la señal de las estrellas dentro de la máscara. Puedes combinarlo con el tratamiento del terreno que elijas en <strong>Apilado → Suelo</strong>.</p>
+<p>Cuando necesites unir discontinuidades, pasa a <strong>Relleno del cielo</strong> y elige conservador o avanzado experimental; también puedes dejarlo desactivado. El conservador intenta cerrar huecos pequeños. El avanzado utiliza estrellas observadas en distintas tomas para estimar su movimiento y reconstruir intervalos, por lo que necesita datos suficientes y puede fallar en escenas difíciles. Ajusta <strong>Hueco máximo (s)</strong> y <strong>Cadencia sin EXIF (s)</strong> a tu captura: aumentar sus valores no garantiza recuperar más detalle fiable.</p>
+<p>Tras apilar, revisa el relleno con la fila de tres iconos. De izquierda a derecha encontrarás <strong>Ver antes del relleno</strong> —flecha de retorno—, <strong>Ver resultado</strong> —imagen— y <strong>Mostrar reconstrucción</strong> —región marcada—. Puedes consultar sus nombres dejando el cursor encima, o recorrerlos con <kbd>Tab</kbd> y activarlos con <kbd>Intro</kbd> o <kbd>Espacio</kbd>.</p>
+<p>Estos botones solo cambian lo que ves: no recalculan el apilado ni modifican la exportación. Al comparar con otra herramienta, recuerda también que su máscara puede ser distinta; la de apilado no es una selección automática común a todas las operaciones.</p>
+<figure class="app-shot"><a class="zoom-image" href="../manual-assets/sky-tools.es.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura: Herramientas de cielo: reducci&#243;n de ruido y m&#233;todos de relleno."><img src="../manual-assets/sky-tools.es.jpg" alt="Herramientas de cielo: reducci&#243;n de ruido y m&#233;todos de relleno." loading="lazy" decoding="async" width="1800" height="1175"><span class="zoom-label">Ampliar captura ↗</span></a><figcaption>Herramientas de cielo: reducci&#243;n de ruido y m&#233;todos de relleno.</figcaption></figure><figure class="app-shot"><a class="zoom-image" href="../manual-assets/sky-mask.es.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura: Editor de m&#225;scara de cielo en el visor principal: el color marca la zona afectada. Revisa el horizonte y retoca la m&#225;scara antes de aceptarla."><img src="../manual-assets/sky-mask.es.jpg" alt="Editor de m&#225;scara de cielo en el visor principal: el color marca la zona afectada. Revisa el horizonte y retoca la m&#225;scara antes de aceptarla." loading="lazy" decoding="async" width="1800" height="1175"><span class="zoom-label">Ampliar captura ↗</span></a><figcaption>Editor de m&#225;scara de cielo en el visor principal: el color marca la zona afectada. Revisa el horizonte y retoca la m&#225;scara antes de aceptarla.</figcaption></figure><figure class="detail-shot"><img src="../manual-assets/gap-controls.es.png" alt="Los tres iconos de Relleno de trazas: antes, resultado y reconstrucción. El nombre aparece al mantener el cursor encima." loading="lazy" width="130" height="50"><figcaption>Los tres iconos de Relleno de trazas: antes, resultado y reconstrucción. El nombre aparece al mantener el cursor encima.</figcaption></figure></article><section class="related-topics" aria-labelledby="related-title"><h2 id="related-title">Para continuar</h2><div class="topic-cards"><a class="topic-card" data-topic data-group="trails" href="../manual-pages/stacking.es.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><strong>Apilado y alineación<span aria-hidden="true">→</span></strong><span>El apilado combina varias fotos en una sola. T&#250; eliges qu&#233; conservar de cada una: los p&#237;xeles m&#225;s claros, un promedio, los m&#225;s oscuros o una zona de una foto concreta.</span><small>Leer tema →</small></a><a class="topic-card" data-topic data-group="reference" href="../manual-pages/export.es.html"><svg class="topic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4M4 13v8h16v-8"/></svg><strong>Exportación de imágenes y vídeos<span aria-hidden="true">→</span></strong><span>Si est&#225; seleccionada una Imagen final, Exportar guarda esa versi&#243;n y su revelado, aunque hayas cambiado las opciones para el pr&#243;ximo apilado. Para obtener esos cambios…</span><small>Leer tema →</small></a></div></section><nav class="article-pagination" aria-label="Continuar la lectura"><a href="../manual-pages/star-removal.es.html"><small>← Anterior</small><strong>Eliminar estrellas y conservar otras trazas</strong></a><a href="../manual-pages/light-pollution.es.html"><small>Siguiente →</small><strong>Contaminación lumínica</strong></a></nav>
+<footer class="site-footer"><strong>StarTrail Studio</strong><span>Procesado local. Tus originales se conservan.</span><nav aria-label="Navegación final"><a href="../GUIA_USUARIO.es.html">Inicio</a><a href="../START.es.html">Primeros pasos</a><a href="../TRAILS.es.html" aria-current="location">Trails</a><a href="../TIMELAPSE.es.html">Timelapse</a><a href="../REFERENCE.es.html">Referencia</a></nav></footer></div>
+</main>
+</div>
+<dialog class="contents-dialog" id="contents-dialog" aria-labelledby="contents-title"><div class="dialog-head"><h2 id="contents-title">Índice</h2><button type="button" class="close-contents">Cerrar ×</button></div><div class="sidebar-meta"><span>v0.1.0 · Disponible sin conexión</span><button class="print-button" type="button">Imprimir / PDF</button></div><div class="search-wrap"><label for="guide-search">Buscar un tema</label><input type="search" id="guide-search" placeholder="Máscaras, exportar…" aria-controls="contents" autocomplete="off"><p id="search-empty" class="empty" hidden role="status">No hay temas con ese nombre.</p></div><nav class="module-tabs" aria-label="Secciones"><a href="../GUIA_USUARIO.es.html">Inicio</a><a href="../START.es.html">Primeros pasos</a><a href="../TRAILS.es.html" aria-current="location">Trails</a><a href="../TIMELAPSE.es.html">Timelapse</a><a href="../REFERENCE.es.html">Referencia</a></nav><nav class="contents" id="contents" aria-label="Documentación"><a class="nav-group" href="../START.es.html">Primeros pasos</a><a data-chapter="chapter-01" href="../manual-pages/installation.es.html">Instalación, actualización y desinstalación</a><a data-chapter="chapter-02" href="../manual-pages/first-stack.es.html">Primer apilado en seis pasos</a><a data-chapter="chapter-03" href="../manual-pages/workspace.es.html">Pantalla, idioma y tema</a><a data-chapter="chapter-04" href="../manual-pages/import.es.html">Importar y seleccionar fotografías</a><a data-chapter="chapter-05" href="../manual-pages/viewer.es.html">Visor y datos fotográficos</a><a data-chapter="chapter-06" href="../manual-pages/develop.es.html">Revelado básico e histograma RGB</a><a data-chapter="chapter-07" href="../manual-pages/projects.es.html">Proyectos y recuperación</a><a class="nav-group" href="../TRAILS.es.html">Trails</a><a data-chapter="chapter-08" href="../manual-pages/stacking.es.html">Apilado y alineación</a><a data-chapter="chapter-09" href="../manual-pages/comet.es.html">Modo cometa y guardado acumulativo</a><a data-chapter="chapter-10" href="../manual-pages/trail-cleanup.es.html">Detectar y limpiar aviones, satélites y otras trazas</a><a data-chapter="chapter-11" href="../manual-pages/star-removal.es.html">Eliminar estrellas y conservar otras trazas</a><a data-chapter="chapter-12" href="../manual-pages/sky-mask.es.html" aria-current="page">Máscara de cielo, calidad y reconstrucción</a><a data-chapter="chapter-13" href="../manual-pages/light-pollution.es.html">Contaminación lumínica</a><a class="nav-group" href="../TIMELAPSE.es.html">Timelapse</a><a data-chapter="chapter-14" href="../manual-pages/timelapse-sequence.es.html">Timelapse: selección, encuadre y animación</a><a data-chapter="chapter-15" href="../manual-pages/timelapse-exposure.es.html">Exposición, parpadeo y reproducción</a><a class="nav-group" href="../REFERENCE.es.html">Referencia</a><a data-chapter="chapter-16" href="../manual-pages/export.es.html">Exportación de imágenes y vídeos</a><a data-chapter="chapter-17" href="../manual-pages/windows-progress.es.html">Progreso en la barra de tareas de Windows</a><a data-chapter="chapter-18" href="../manual-pages/shortcuts.es.html">Atajos</a><a data-chapter="chapter-19" href="../manual-pages/troubleshooting.es.html">Problemas habituales y límites</a><a data-chapter="chapter-20" href="../manual-pages/workflows.es.html">Flujos recomendados y conceptos</a></nav></dialog>
+<dialog class="image-dialog" aria-label="Captura ampliada"><div class="dialog-head"><p></p><button class="close-image" type="button" autofocus>Cerrar ×</button></div><div class="image-scroll" tabindex="0" role="region" aria-label="Captura ampliada"><img alt=""></div><div class="zoom-controls"><button type="button" data-zoom="fit">Ajustar</button><button type="button" data-zoom="actual">100%</button></div></dialog>
+</body></html>

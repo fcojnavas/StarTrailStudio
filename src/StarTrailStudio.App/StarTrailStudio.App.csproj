@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Resources/Icons/startrails.ico</ApplicationIcon>
+    <AssemblyName>StarTrailStudio</AssemblyName>
+    <RootNamespace>StarTrailStudio.App</RootNamespace>
+    <Version>0.1.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <Authors>Elessar</Authors>
+    <Company>Elessar</Company>
+    <Product>StarTrail Studio</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="../../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Resources/LibRaw/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../docs/GUIA_USUARIO.es.html" Link="docs/GUIA_USUARIO.es.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../docs/USER_GUIDE.en.html" Link="docs/USER_GUIDE.en.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../docs/TRAILS.*.html;../../docs/TIMELAPSE.*.html;../../docs/START.*.html;../../docs/REFERENCE.*.html" Link="docs/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../docs/manual-pages/**/*.html" Link="docs/manual-pages/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../docs/manual-assets/**/*" Link="docs/manual-assets/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Resource Include="Resources/Icons/*.png" />
+    <Resource Include="Resources/Cursors/*.cur" />
+    <Resource Include="Resources/Icons/startrails.ico" />
+    <None Update="Resources/Icons/startrails-project.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="../StarTrailStudio.Core/StarTrailStudio.Core.csproj" />
+    <ProjectReference Include="../StarTrailStudio.Imaging/StarTrailStudio.Imaging.csproj" />
+    <ProjectReference Include="../StarTrailStudio.Infrastructure/StarTrailStudio.Infrastructure.csproj" />
+    <ProjectReference Include="../StarTrailStudio.Processing/StarTrailStudio.Processing.csproj" />
+  </ItemGroup>
+</Project>

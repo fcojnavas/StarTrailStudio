@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StarTrailStudio.App/StarTrailStudio.App.csproj" />
+    <Project Path="src/StarTrailStudio.Core/StarTrailStudio.Core.csproj" />
+    <Project Path="src/StarTrailStudio.Imaging/StarTrailStudio.Imaging.csproj" />
+    <Project Path="src/StarTrailStudio.Infrastructure/StarTrailStudio.Infrastructure.csproj" />
+    <Project Path="src/StarTrailStudio.Processing/StarTrailStudio.Processing.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StarTrailStudio.Tests/StarTrailStudio.Tests.csproj" />
+  </Folder>
+</Solution>
